@@ -401,7 +401,16 @@ prune audit</code><button class="copy" type="button" data-copy="qs4" aria-label=
           <h2 class="h3">Prune is MIT licensed, with no usage limits.</h2>
           <p class="body">A hosted version with audit history, live cost per agent from your traces and drift alerts may follow, if teams ask for it.</p>
         </div>
-        <a class="btn btn-ghost" href="https://github.com/Vijayesvar/prune/issues/2">Hosted version: join the waitlist <span aria-hidden="true">→</span></a>
+        <form class="wl" id="waitlist-form" novalidate>
+          <label class="wl-label" for="wl-email">Hosted version: join the waitlist</label>
+          <div class="wl-row">
+            <input id="wl-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com" required maxlength="254">
+            <button class="btn btn-primary" type="submit">Join</button>
+          </div>
+          <div class="wl-hp" aria-hidden="true"><label for="wl-company">Company</label><input id="wl-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
+          <p class="wl-msg" id="wl-msg" role="status" aria-live="polite"></p>
+          <p class="wl-fine">We keep your email private and use it only to tell you about the hosted version. To be removed, reply to any email we send. Prefer GitHub? <a href="https://github.com/Vijayesvar/prune/issues/2">Follow the issue</a>.</p>
+        </form>
       </div>
     </div>
   </section>
@@ -538,6 +547,45 @@ prune audit</code><button class="copy" type="button" data-copy="qs4" aria-label=
       setTimeout(() => { label.textContent = "Copy"; btn.classList.remove("copied"); }, 1800);
     });
   });
+  const wl = document.getElementById("waitlist-form");
+  if (wl) {
+    const msg = document.getElementById("wl-msg");
+    const btn = wl.querySelector("button");
+    wl.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = wl.email.value.trim();
+      msg.className = "wl-msg";
+      if (!email || !wl.email.checkValidity()) {
+        msg.textContent = "Please enter a valid email address.";
+        msg.classList.add("wl-err");
+        wl.email.focus();
+        return;
+      }
+      btn.disabled = true;
+      msg.textContent = "Saving\u2026";
+      try {
+        const r = await fetch("/api/waitlist", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, company: wl.company.value }),
+        });
+        const data = await r.json().catch(() => ({}));
+        if (r.ok) {
+          msg.textContent = "You\u2019re on the list. We\u2019ll email you when there\u2019s news.";
+          msg.classList.add("wl-ok");
+          wl.reset();
+        } else {
+          msg.textContent = data.error || "Your signup couldn\u2019t be saved. Please try again later.";
+          msg.classList.add("wl-err");
+        }
+      } catch {
+        msg.textContent = "Your signup couldn\u2019t be saved. Check your connection and try again.";
+        msg.classList.add("wl-err");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
 </script>
 </body>
 </html>

@@ -384,3 +384,17 @@ h1 { margin: 0; font-size: clamp(40px, 7vw, 76px); line-height: 1.02; letter-spa
 .waitlist .h3 { margin: 6px 0 8px; font-size: 22px; }
 .waitlist .body { margin: 0; max-width: 620px; }
 @media (max-width: 760px) { .waitlist { flex-direction: column; align-items: flex-start; padding: 26px 22px; } }
+
+.wl { flex: 0 0 380px; max-width: 100%; }
+.wl-label { display: block; font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+.wl-row { display: flex; gap: 8px; }
+.wl-row input { flex: 1; min-width: 0; height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.04); color: var(--text); font: inherit; font-size: 15px; }
+.wl-row input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.2); }
+.wl-row .btn:disabled { opacity: 0.6; cursor: progress; }
+.wl-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.wl-msg { min-height: 20px; margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+.wl-msg.wl-ok { color: var(--accent); }
+.wl-msg.wl-err { color: #f87171; }
+.wl-fine { margin: 6px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--dim); }
+.wl-fine a { color: var(--muted); text-decoration: underline; }
+@media (max-width: 760px) { .wl { flex-basis: auto; width: 100%; } }
