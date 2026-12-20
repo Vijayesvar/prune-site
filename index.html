@@ -3,233 +3,546 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prune — find the agents your AI team doesn't need</title>
-<meta name="description" content="Prune runs controlled experiments on your multi-agent system, proves which agents add nothing, and gives you a smaller, cheaper team. Open source. Works with LangGraph, CrewAI, the OpenAI Agents SDK and plain Python.">
-<meta property="og:title" content="Prune — find the agents your AI team doesn't need">
-<meta property="og:description" content="Leave-one-out experiments and paired statistics that prove which agents you can cut. Open source.">
+<title>Prune — cut the agents your AI team doesn't need</title>
+<meta name="description" content="Prune runs controlled experiments on your multi-agent system, proves which agents add nothing, and hands you a smaller, cheaper team. Open source. pip install prune-agents.">
+<meta property="og:title" content="Prune — cut the agents your AI team doesn't need">
+<meta property="og:description" content="Leave-one-out experiments and paired statistics that prove which agents you can cut. Open source, MIT. pip install prune-agents.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#14281d">
+<meta property="og:url" content="https://prune-agents.vercel.app/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#07090b">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="nav">
+<div class="announce">
+  <a href="https://pypi.org/project/prune-agents/">
+    <span class="announce-tag">New</span>
+    Prune 0.1.0 is on PyPI
+    <span aria-hidden="true">→</span>
+  </a>
+</div>
+
+<header class="nav" id="top">
   <div class="wrap nav-inner">
     <a class="brand" href="/" aria-label="Prune home">
-      <img src="/favicon.svg" alt="" width="28" height="28"> Prune
+      <img src="/favicon.svg" alt="" width="26" height="26">
+      <span>Prune</span>
     </a>
-    <nav aria-label="Main">
+    <nav class="nav-links" aria-label="Main">
       <a href="#how">How it works</a>
       <a href="#results">Results</a>
+      <a href="#features">Features</a>
       <a href="#ci">CI</a>
-      <a href="#hosted">Hosted</a>
+      <a href="#pricing">Pricing</a>
       <a href="https://github.com/Vijayesvar/prune/tree/main/docs">Docs</a>
     </nav>
-    <a class="btn btn-ghost" href="https://github.com/Vijayesvar/prune">
-      <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8Z"/></svg>
-      GitHub
-    </a>
+    <div class="nav-cta">
+      <a class="btn btn-ghost btn-sm" href="https://github.com/Vijayesvar/prune">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8Z"/></svg>
+        GitHub
+      </a>
+      <a class="btn btn-primary btn-sm" href="#start">Get started</a>
+    </div>
   </div>
 </header>
 
 <main id="main">
+
+  <!-- Hero -->
   <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow">Open source · MIT</p>
-        <h1>Find the agents your AI team doesn't need.</h1>
-        <p class="lede">Multi-agent systems only grow. Prune takes each agent out in turn, reruns your
-          evaluation tasks, and uses paired statistics to prove which ones add nothing. You get a
-          smaller, cheaper team that has been tested as a whole.</p>
-        <div class="cta">
-          <a class="btn btn-primary" href="#quickstart">Try it in 60 seconds</a>
-          <a class="btn btn-light" href="https://github.com/Vijayesvar/prune">View on GitHub</a>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <p class="pill"><span class="dot" aria-hidden="true"></span> Open source · MIT · Python 3.11+</p>
+      <h1>Cut the agents your <br class="br-lg"><span class="grad">AI team doesn't need.</span></h1>
+      <p class="lede">Multi-agent systems only grow. Prune removes each agent in turn, reruns your
+        evaluation tasks, and proves with paired statistics which ones add nothing. You ship a
+        smaller, cheaper team that has been validated as a whole.</p>
+
+      <div class="install" role="group" aria-label="Install command">
+        <span class="install-prompt" aria-hidden="true">$</span>
+        <code id="install-hero">pip install prune-agents</code>
+        <button class="copy" type="button" data-copy="install-hero" aria-label="Copy install command">
+          <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2Zm2-.5a.5.5 0 0 0-.5.5v8a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6ZM2 5.5a.5.5 0 0 0-.5.5v8a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V13H10v1a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1v1.5H2Z"/></svg>
+          <span class="copy-label">Copy</span>
+        </button>
+      </div>
+
+      <div class="cta">
+        <a class="btn btn-primary" href="#start">Run your first audit <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="https://github.com/Vijayesvar/prune">Star on GitHub</a>
+      </div>
+      <p class="hero-note">Try it on the bundled example with a simulated model: no API key, no cost.</p>
+    </div>
+
+    <!-- Product visual -->
+    <div class="wrap">
+      <div class="product" aria-label="Example Prune audit report for a five-agent support team">
+        <div class="window">
+          <div class="window-bar">
+            <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="window-title">.prune/latest/report.html</span>
+            <span class="window-badge">Validated</span>
+          </div>
+          <div class="report">
+            <div class="report-head">
+              <div>
+                <p class="report-kicker">Prune audit</p>
+                <h2 class="report-title">support_team <span>5 agents · 30 tasks · 4 repeats</span></h2>
+              </div>
+              <div class="report-kpis">
+                <div class="kpi"><span class="kpi-label">Cost saving</span><span class="kpi-val good">24.6%</span></div>
+                <div class="kpi"><span class="kpi-label">Quality change</span><span class="kpi-val">+0.000</span></div>
+                <div class="kpi"><span class="kpi-label">Agents removed</span><span class="kpi-val">1 of 5</span></div>
+              </div>
+            </div>
+            <div class="report-table" role="table" aria-label="Verdict per agent">
+              <div class="rt-row rt-head" role="row">
+                <span role="columnheader">Agent</span><span role="columnheader">Verdict</span><span role="columnheader">Quality Δ, 90% CI</span><span role="columnheader">Saving if removed</span>
+              </div>
+              <div class="rt-row" role="row">
+                <span role="cell" class="agent">manager</span><span role="cell"><em class="chip chip-mute">not removable</em></span><span role="cell" class="mono dim">protected</span><span role="cell"><b class="bar bar-0"></b><span class="mono dim">—</span></span>
+              </div>
+              <div class="rt-row" role="row">
+                <span role="cell" class="agent">researcher</span><span role="cell"><em class="chip chip-keep">keep</em></span><span role="cell" class="mono">−0.300 [−0.30, −0.30]</span><span role="cell"><b class="bar bar-33"></b><span class="mono">33.1%</span></span>
+              </div>
+              <div class="rt-row" role="row">
+                <span role="cell" class="agent">policy_checker</span><span role="cell"><em class="chip chip-keep">keep</em></span><span role="cell" class="mono warn">breaks policy_violation</span><span role="cell"><b class="bar bar-14"></b><span class="mono">13.9%</span></span>
+              </div>
+              <div class="rt-row" role="row">
+                <span role="cell" class="agent">writer</span><span role="cell"><em class="chip chip-mute">not removable</em></span><span role="cell" class="mono dim">sends email</span><span role="cell"><b class="bar bar-0"></b><span class="mono dim">—</span></span>
+              </div>
+              <div class="rt-row rt-win" role="row">
+                <span role="cell" class="agent">reviewer</span><span role="cell"><em class="chip chip-cut">safe to cut</em></span><span role="cell" class="mono">+0.000 [+0.00, +0.00]</span><span role="cell"><b class="bar bar-25 bar-good"></b><span class="mono good">24.6%</span></span>
+              </div>
+            </div>
+            <div class="report-foot">
+              <span class="rec"><b>Recommended cut</b> remove <code>reviewer</code> → 24.6% cheaper, quality unchanged, re-validated at full repeats</span>
+              <span class="files mono dim">report.html · results.json · prune.lock.yaml</span>
+            </div>
+          </div>
         </div>
-        <p class="frameworks">Works with <strong>LangGraph</strong>, <strong>CrewAI</strong>,
-          the <strong>OpenAI Agents SDK</strong> and <strong>plain Python</strong>.</p>
+
+        <div class="term" aria-hidden="true">
+          <div class="window-bar"><span class="lights"><i></i><i></i><i></i></span><span class="window-title">zsh</span></div>
+<pre><code><span class="t-p">$</span> prune audit
+<span class="t-d">baseline        ━━━━━━━━━━━━━━━━━━━━ done</span>
+<span class="t-d">leave-one-out   ━━━━━━━━━━━━━━━━━━━━ done</span>
+<span class="t-d">validation      ━━━━━━━━━━━━━━━━━━━━ passed</span>
+<span class="t-g">✓</span> Recommended cut: remove reviewer
+  <span class="t-g">−24.6% cost</span> · quality +0.000</code></pre>
+        </div>
       </div>
-
-      <figure class="terminal" aria-label="Output of prune audit on the support team example">
-        <div class="term-bar"><span></span><span></span><span></span><em>prune audit</em></div>
-<pre><code><span class="prompt">$</span> prune audit
-<span class="b">Prune audit: team</span>
- Agent           Verdict          Quality Δ [90% CI]   Saving
- ─────────────── ──────────────── ──────────────────── ──────
- manager         <span class="mute">not removable</span>    n/a                  n/a
- researcher      <span class="warn">keep</span>             -0.300 [-0.30,-0.30] 33.1%
- policy_checker  <span class="warn">keep</span>             breaks policy check  13.9%
- writer          <span class="mute">not removable</span>    side-effect tool     n/a
- reviewer        <span class="ok">safe to cut</span>      +0.000 [+0.00,+0.00] 24.6%
-
-<span class="b">Recommended cut:</span> remove reviewer -> <span class="ok">24.6% cost saving</span>,
-quality +0.000 (validated)
-Latest run: .prune/latest/report.html</code></pre>
-      </figure>
     </div>
   </section>
 
-  <section class="stats" aria-label="Results on the example teams">
-    <div class="wrap stats-grid">
-      <div><strong>24.6%</strong><span>cheaper support team</span></div>
-      <div><strong>49.9%</strong><span>cheaper research team</span></div>
-      <div><strong>20.1%</strong><span>cheaper coding team</span></div>
-      <div><strong>±0.000</strong><span>quality change in all three</span></div>
+  <!-- Works with -->
+  <section class="logos" aria-label="Integrations">
+    <div class="wrap">
+      <p class="logos-title">Works with the agent frameworks and trace formats you already use</p>
+      <ul class="logos-row">
+        <li>LangGraph</li><li>CrewAI</li><li>OpenAI Agents SDK</li><li>Plain Python</li><li>OpenTelemetry</li><li>LangSmith</li><li>Opik</li>
+      </ul>
     </div>
-    <p class="wrap fine">Measured on the bundled examples with Prune's simulated model, so results are exact and reproducible. <a href="https://github.com/Vijayesvar/prune/blob/main/docs/benchmarks.md">Method and full tables</a>.</p>
   </section>
 
-  <section id="problem" class="section">
-    <div class="wrap two-col">
+  <!-- Problem -->
+  <section class="section" id="why">
+    <div class="wrap split">
       <div>
-        <h2>Agent teams only grow.</h2>
-        <p>A reviewer gets added after one bad week. A second researcher after a demo. Six months
-          later every request runs through seven agents and nobody can say which ones still earn
-          their tokens.</p>
-        <p>Removing one by hand is a gamble: outputs are noisy, effects are small, and two agents
-          that look redundant alone can be covering for each other. So nothing gets removed.</p>
+        <p class="eyebrow">The problem</p>
+        <h2 class="h2">Agent teams only grow.</h2>
+        <p class="body">A reviewer gets added after one bad week. A second researcher after a demo.
+          Six months later every request runs through seven agents, and nobody can say which ones
+          still earn their tokens.</p>
+        <p class="body">Removing one by hand is a gamble. Outputs are noisy, effects are small, and two
+          agents that look redundant alone can be covering for each other. So nothing gets removed.</p>
       </div>
-      <div>
-        <h2>Prune replaces the gamble with an experiment.</h2>
-        <p>Every variant runs on the <em>same tasks</em> as the full team, several times where
-          results are noisy. Each agent gets a verdict with a confidence interval, and the
+      <div class="growth" aria-label="Illustration: a team growing from two agents to seven over six months">
+        <div class="growth-row"><span class="gm">Jan</span><span class="ag">planner</span><span class="ag">writer</span></div>
+        <div class="growth-row"><span class="gm">Feb</span><span class="ag">planner</span><span class="ag">researcher</span><span class="ag">writer</span></div>
+        <div class="growth-row"><span class="gm">Apr</span><span class="ag">planner</span><span class="ag">researcher</span><span class="ag">writer</span><span class="ag ag-new">reviewer</span></div>
+        <div class="growth-row"><span class="gm">Jun</span><span class="ag">planner</span><span class="ag">researcher</span><span class="ag ag-new">researcher_2</span><span class="ag">writer</span><span class="ag">reviewer</span><span class="ag ag-new">critic</span><span class="ag ag-new">fact_checker</span></div>
+        <p class="growth-cap">Seven agents on every request. Which ones matter? <b>Unknown.</b></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section section-alt" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2 class="h2">An experiment, not a guess.</h2>
+        <p class="body center">Every variant runs on the same tasks as the full team, with extra repeats
+          where results are noisy. Each agent gets a verdict with a confidence interval, and the
           recommended team is re-validated before you see it.</p>
-        <p>Prune never changes your code or your live system. It reads your workflow, runs
-          experiments, and writes reports into its own folder.</p>
+      </div>
+
+      <div class="how">
+        <ol class="steps">
+          <li><span class="step-n">01</span><div><h3>Baseline</h3><p>Run your evaluation tasks through the full team. Record quality, cost, tokens and latency per task.</p></div></li>
+          <li><span class="step-n">02</span><div><h3>Leave one out</h3><p>Remove each agent, rewire the team around the gap, and rerun the same tasks. Tool results are replayed, so only the agent changes.</p></div></li>
+          <li><span class="step-n">03</span><div><h3>Cut together</h3><p>Agents that cover for each other are always tested as a pair. Safe cuts are combined, largest saving first.</p></div></li>
+          <li><span class="step-n">04</span><div><h3>Validate</h3><p>The smaller team runs again at full repeats. If it fails, the last cut goes back.</p></div></li>
+        </ol>
+
+        <figure class="graph" aria-label="Diagram: the support team with the reviewer agent removed">
+          <svg viewBox="0 0 420 330" role="img" aria-labelledby="graph-title">
+            <title id="graph-title">Support team: manager routes to researcher and policy checker, both feed the writer, the reviewer after the writer is cut</title>
+            <defs>
+              <linearGradient id="g-edge" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4ade80" stop-opacity=".9"/><stop offset="1" stop-color="#4ade80" stop-opacity=".25"/></linearGradient>
+            </defs>
+            <g class="edges" fill="none" stroke="url(#g-edge)" stroke-width="1.6">
+              <path d="M210 62 C210 92 110 92 110 124"/>
+              <path d="M210 62 C210 92 310 92 310 124"/>
+              <path d="M110 160 C110 190 210 190 210 218"/>
+              <path d="M310 160 C310 190 210 190 210 218"/>
+            </g>
+            <path class="edge-cut" d="M210 254 L210 286" fill="none" stroke="#f87171" stroke-width="1.6" stroke-dasharray="4 4"/>
+            <g class="node node-lock"><rect x="150" y="26" width="120" height="36" rx="10"/><text x="210" y="49">manager</text></g>
+            <g class="node node-pulse"><rect x="50" y="124" width="120" height="36" rx="10"/><text x="110" y="147">researcher</text></g>
+            <g class="node"><rect x="250" y="124" width="120" height="36" rx="10"/><text x="310" y="147">policy_checker</text></g>
+            <g class="node node-lock"><rect x="150" y="218" width="120" height="36" rx="10"/><text x="210" y="241">writer</text></g>
+            <g class="node node-cut"><rect x="150" y="286" width="120" height="36" rx="10"/><text x="210" y="309">reviewer</text></g>
+            <g class="tag"><rect x="282" y="291" width="92" height="26" rx="13"/><text x="328" y="308">−24.6% cost</text></g>
+          </svg>
+          <figcaption>Removing the reviewer changes nothing measurable. Removing the researcher drops quality by 0.3, so it stays.</figcaption>
+        </figure>
+      </div>
+
+      <div class="verdicts" aria-label="Verdicts">
+        <div class="verdict"><em class="chip chip-cut">improves</em><p>Quality goes up without it.</p></div>
+        <div class="verdict"><em class="chip chip-cut">safe to cut</em><p>Even the pessimistic end of the interval loses less than your margin.</p></div>
+        <div class="verdict"><em class="chip chip-keep">keep</em><p>Clearly worse without it, or a hard constraint breaks.</p></div>
+        <div class="verdict"><em class="chip chip-mute">not enough evidence</em><p>Prune says so instead of guessing.</p></div>
+        <div class="verdict"><em class="chip chip-mute">not removable</em><p>Protected, has side effects, or would disconnect the team.</p></div>
       </div>
     </div>
   </section>
 
-  <section id="how" class="section alt">
+  <!-- Results -->
+  <section class="section" id="results">
     <div class="wrap">
-      <h2 class="center">How it works</h2>
-      <ol class="steps">
-        <li><span class="n">1</span><h3>Baseline</h3><p>Run your evaluation tasks through the full team and record quality, cost, tokens and latency.</p></li>
-        <li><span class="n">2</span><h3>Leave one out</h3><p>Remove each agent in turn, rewire the team around the gap, and rerun the same tasks. Noisy tasks get extra repeats.</p></li>
-        <li><span class="n">3</span><h3>Cut together</h3><p>Agents that overlap are always tested as a pair. Safe cuts are combined, largest saving first.</p></li>
-        <li><span class="n">4</span><h3>Validate</h3><p>The smaller team runs again with full repeats. If it fails, the last cut goes back.</p></li>
-      </ol>
+      <div class="section-head">
+        <p class="eyebrow">Results</p>
+        <h2 class="h2">Smaller teams. Same quality.</h2>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="stat-n">49.9<small>%</small></span><span class="stat-l">cheaper research team<br><span class="dim">LangGraph · 2 of 5 agents cut</span></span></div>
+        <div class="stat"><span class="stat-n">24.6<small>%</small></span><span class="stat-l">cheaper support team<br><span class="dim">Plain Python · 1 of 5 cut</span></span></div>
+        <div class="stat"><span class="stat-n">20.1<small>%</small></span><span class="stat-l">cheaper coding team<br><span class="dim">CrewAI · 1 of 4 cut</span></span></div>
+        <div class="stat"><span class="stat-n">±0.000</span><span class="stat-l">quality change<br><span class="dim">in all three, validated</span></span></div>
+      </div>
+      <p class="fine">Measured on the bundled example teams with Prune's simulated model, so every number is exact and reproducible. <a href="https://github.com/Vijayesvar/prune/blob/main/docs/benchmarks.md">Method, full tables and real-model runs</a>.</p>
 
-      <div class="verdicts">
-        <div><span class="chip ok">improves</span><p>Quality goes <em>up</em> without it.</p></div>
-        <div><span class="chip ok2">safe to cut</span><p>Even the pessimistic end of the interval loses less than your margin.</p></div>
-        <div><span class="chip warn">keep</span><p>Clearly worse without it, or a hard constraint breaks.</p></div>
-        <div><span class="chip mute">not enough evidence</span><p>Prune says so instead of guessing.</p></div>
-        <div><span class="chip mute">not removable</span><p>Protected, has side effects, or would disconnect the workflow.</p></div>
+      <div class="callout">
+        <div class="callout-copy">
+          <p class="eyebrow">Why it matters</p>
+          <h3 class="h3">One-at-a-time analysis would have cut both researchers.</h3>
+          <p class="body">In the research team, removing either researcher alone changes nothing: the
+            other covers for it. Remove both and quality falls by 0.5. Prune spots the overlap, tests
+            the pair together, and keeps one.</p>
+        </div>
+        <div class="mini-chart" role="img" aria-label="Quality change: web researcher removed 0.0, docs researcher removed 0.0, both removed minus 0.5">
+          <div class="mc-row"><span class="mc-l">− web_researcher</span><span class="mc-track"><b class="mc-bar mc-zero"></b></span><span class="mc-v mono">±0.0</span></div>
+          <div class="mc-row"><span class="mc-l">− docs_researcher</span><span class="mc-track"><b class="mc-bar mc-zero"></b></span><span class="mc-v mono">±0.0</span></div>
+          <div class="mc-row"><span class="mc-l">− both</span><span class="mc-track"><b class="mc-bar mc-neg"></b></span><span class="mc-v mono bad">−0.5</span></div>
+          <p class="mc-cap">Quality change when removed</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="results" class="section">
+  <!-- Features -->
+  <section class="section section-alt" id="features">
     <div class="wrap">
-      <h2>One-at-a-time analysis would have got this wrong</h2>
-      <p class="sub">In the research team, each researcher is safe to remove alone. Remove both and
-        quality drops by 0.5. Prune's overlap check tests them together and keeps one.</p>
-      <div class="table-wrap">
-        <table>
-          <caption class="sr">Audit results on the three example teams</caption>
-          <thead><tr><th scope="col">Example</th><th scope="col">Framework</th><th scope="col">Agents</th><th scope="col">Cut</th><th scope="col">Cost saving</th><th scope="col">Quality change</th></tr></thead>
-          <tbody>
-            <tr><td>support_team</td><td>Plain Python</td><td>5</td><td><code>reviewer</code></td><td class="num">24.6%</td><td class="num">+0.000</td></tr>
-            <tr><td>research_team</td><td>LangGraph</td><td>5</td><td><code>reviewer</code>, <code>web_researcher</code></td><td class="num">49.9%</td><td class="num">+0.000</td></tr>
-            <tr><td>coding_team</td><td>CrewAI</td><td>4</td><td><code>critic</code></td><td class="num">20.1%</td><td class="num">+0.000</td></tr>
-          </tbody>
-        </table>
+      <div class="section-head">
+        <p class="eyebrow">Built for production teams</p>
+        <h2 class="h2">Safe enough to point at the real thing.</h2>
+      </div>
+      <div class="bento">
+        <article class="card card-wide">
+          <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.4 3.4 8.4 8 9 4.6-.6 8-4.6 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3>Read-only by design</h3>
+          <p>Prune never changes your code or your live system. It reads your workflow, runs experiments, and writes a report, a lock file and, where it can, a patch. Applying them is your call.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/></svg></div>
+          <h3>Tools are replayed</h3>
+          <p>Tool results are recorded once and replayed. Tools with side effects, like sending email, are always mocked.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M17 7H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/></svg></div>
+          <h3>Hard budget cap</h3>
+          <p>Set <code>budget_usd</code> and Prune stops cleanly when it is spent. <code>--dry-run</code> estimates the cost first.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16V9"/><path d="M12 16V5"/><path d="M17 16v-4"/></svg></div>
+          <h3>Constraints beat averages</h3>
+          <p>An agent that prevents policy violations is kept, even when average quality doesn't move without it.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/></svg></div>
+          <h3>Evals from your traces</h3>
+          <p>Import LangSmith, OpenTelemetry or Opik traces and turn them into a stratified task set in one command.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
+          <h3>A judge you can check</h3>
+          <p>LLM-judge scores are cached and calibrated against your own judgement, with agreement shown in every report.</p>
+        </article>
+        <article class="card card-wide">
+          <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div>
+          <h3>Fails loudly, never quietly</h3>
+          <p>If most baseline runs fail, from a bad key, an empty account or a broken team, Prune stops before testing any agent, names the error and recommends nothing. Agents that never ran are flagged, and inconclusive verdicts say exactly which check is unproven.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <section id="safe" class="section alt">
-    <div class="wrap">
-      <h2 class="center">Built to be trusted with production systems</h2>
-      <div class="cards">
-        <article><h3>Read-only by design</h3><p>Prune writes a report, a lock file and, where it can, a patch. Applying them is your call.</p></article>
-        <article><h3>Tools are replayed</h3><p>Tool results are recorded once and replayed. Tools with side effects, like sending email, are always mocked.</p></article>
-        <article><h3>Hard budget cap</h3><p>Set <code>budget_usd</code> and Prune stops cleanly when it's spent. <code>--dry-run</code> estimates cost first.</p></article>
-        <article><h3>Constraints beat averages</h3><p>An agent that stops policy violations is kept, even if average quality doesn't move without it.</p></article>
-        <article><h3>Build evals from traces</h3><p>Import LangSmith, OpenTelemetry or Opik traces and turn them into a stratified task set.</p></article>
-        <article><h3>Judge you can check</h3><p>LLM-judge scoring is cached and calibrated against your own judgement, with agreement shown in every report.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section id="ci" class="section">
-    <div class="wrap two-col">
+  <!-- CI -->
+  <section class="section" id="ci">
+    <div class="wrap split split-ci">
       <div>
-        <h2>Keep teams lean in CI</h2>
-        <p>The GitHub Action reruns a quick audit when a pull request touches your agents. It
-          posts one comment when cost per task rose past your limit or an agent became safe to
-          cut, and uploads the full report.</p>
-        <p>Model keys stay in your repository secrets.</p>
+        <p class="eyebrow">Continuous pruning</p>
+        <h2 class="h2">Keep teams lean on every pull request.</h2>
+        <p class="body">The GitHub Action reruns a quick audit when a pull request touches your agents.
+          It posts a single comment when cost per task rose past your limit or an agent became safe
+          to cut, and uploads the full report. Model keys stay in your repository secrets.</p>
+        <ul class="checks">
+          <li>One comment per pull request, updated on every push</li>
+          <li>Fails the build on cost regressions you choose</li>
+          <li>Runs only when agent code changes</li>
+        </ul>
       </div>
+      <div class="ci-stack">
 <pre class="code"><code><span class="c"># .github/workflows/prune.yml</span>
-on: pull_request
-jobs:
-  prune:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with: { fetch-depth: 0 }
-      - uses: Vijayesvar/prune/action@main
-        with:
-          config: prune.yaml
-          max-cost-increase: 10%
-          min-saving: 10%
-        env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}</code></pre>
-    </div>
-  </section>
-
-  <section id="quickstart" class="section alt">
-    <div class="wrap narrow">
-      <h2 class="center">Try it in 60 seconds</h2>
-      <p class="sub center">The example runs on a built-in simulated model: no API key, no cost.</p>
-      <div class="copyblock">
-        <button class="copy" type="button" data-copy="quick">Copy</button>
-<pre class="code" id="quick"><code>git clone https://github.com/Vijayesvar/prune && cd prune
-uv sync
-cd examples/support_team && uv run prune audit</code></pre>
+<span class="k">on</span>: pull_request
+<span class="k">jobs</span>:
+  <span class="k">prune</span>:
+    <span class="k">runs-on</span>: ubuntu-latest
+    <span class="k">steps</span>:
+      - <span class="k">uses</span>: actions/checkout@v4
+        <span class="k">with</span>: { fetch-depth: 0 }
+      - <span class="k">uses</span>: <span class="s">Vijayesvar/prune/action@v1</span>
+        <span class="k">with</span>:
+          <span class="k">config</span>: prune.yaml
+          <span class="k">max-cost-increase</span>: <span class="s">10%</span>
+          <span class="k">min-saving</span>: <span class="s">10%</span>
+        <span class="k">env</span>:
+          <span class="k">OPENAI_API_KEY</span>: ${{ secrets.OPENAI_API_KEY }}</code></pre>
+        <div class="pr" aria-label="Example pull request comment from the Prune Action">
+          <div class="pr-head"><span class="pr-avatar" aria-hidden="true"><img src="/favicon.svg" alt="" width="18" height="18"></span><b>prune</b><span class="dim">commented</span><span class="pr-example">Example</span></div>
+          <div class="pr-body">
+            <p><b>Prune check · support_team</b></p>
+            <p><em class="chip chip-cut">safe to cut</em> <code>reviewer</code> — 24.6% cheaper per task, quality +0.000 [+0.000, +0.000]</p>
+            <p class="dim">Cost per task vs. main: <span class="good">−0.4%</span> · full report in the run artifacts</p>
+          </div>
+        </div>
       </div>
-      <p class="fine center">Needs Python 3.11+ and <a href="https://docs.astral.sh/uv/">uv</a>. Then run <code>prune init</code> in your own project.</p>
     </div>
   </section>
 
-  <section id="hosted" class="section">
+  <!-- Quickstart -->
+  <section class="section section-alt" id="start">
     <div class="wrap">
-      <h2 class="center">Hosted app <span class="soon">coming soon</span></h2>
-      <p class="sub center">The CLI is complete on its own. The hosted app adds audit history, diffs,
-        live cost share per agent from OpenTelemetry traces, alerts, and PDF reports. It never holds
-        your model keys and never runs your agents.</p>
+      <div class="section-head">
+        <p class="eyebrow">Quickstart</p>
+        <h2 class="h2">Your first audit in 60 seconds.</h2>
+        <p class="body center">The bundled example runs on a built-in simulated model: no API key, no cost.</p>
+      </div>
+      <ol class="qs">
+        <li class="qs-step">
+          <span class="step-n">01</span>
+          <h3>Install</h3>
+          <div class="codebox"><code id="qs1">pip install prune-agents</code><button class="copy" type="button" data-copy="qs1" aria-label="Copy install command"><span class="copy-label">Copy</span></button></div>
+          <p class="fine">Add <code>[langgraph]</code>, <code>[crewai]</code> or <code>[openai-agents]</code> for your framework.</p>
+        </li>
+        <li class="qs-step">
+          <span class="step-n">02</span>
+          <h3>Try the example</h3>
+          <div class="codebox"><code id="qs2">git clone https://github.com/Vijayesvar/prune
+cd prune/examples/support_team
+prune audit</code><button class="copy" type="button" data-copy="qs2" aria-label="Copy example commands"><span class="copy-label">Copy</span></button></div>
+        </li>
+        <li class="qs-step">
+          <span class="step-n">03</span>
+          <h3>Point it at your team</h3>
+          <div class="codebox"><code id="qs3">prune init
+prune audit --dry-run
+prune audit</code><button class="copy" type="button" data-copy="qs3" aria-label="Copy project commands"><span class="copy-label">Copy</span></button></div>
+          <p class="fine"><code>prune init</code> detects your framework and writes <code>prune.yaml</code>.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Pricing</p>
+        <h2 class="h2">The CLI is free forever.</h2>
+        <p class="body center">The hosted app <span class="soon">coming soon</span> adds audit history, diffs,
+          live cost share per agent from OpenTelemetry traces, alerts, and PDF reports. It never holds
+          your model keys and never runs your agents.</p>
+      </div>
       <div class="plans">
-        <article><h3>Free</h3><p class="price">$0</p><ul><li>1 workflow</li><li>30-day history</li></ul></article>
-        <article class="featured"><h3>Pro</h3><p class="price">$49<span>/month</span></p><ul><li>3 workflows</li><li>Full history</li><li>Email and Slack alerts</li><li>CI pull request comments</li><li>PDF reports</li></ul></article>
-        <article><h3>Agency</h3><p class="price">$299<span>/month</span></p><ul><li>20 workflows</li><li>White-label PDFs</li><li>Client workspaces</li><li>Everything in Pro</li></ul></article>
-        <article><h3>Enterprise</h3><p class="price">Talk to us</p><ul><li>Unlimited workflows</li><li>Everything in Agency</li></ul></article>
+        <article class="plan">
+          <h3>Open source</h3>
+          <p class="price">$0</p>
+          <p class="plan-sub">The full CLI, every adapter, the GitHub Action.</p>
+          <ul><li>Unlimited audits</li><li>All verdicts and reports</li><li>CI pull request comments</li><li>MIT licence</li></ul>
+          <a class="btn btn-ghost btn-block" href="#start">Get started</a>
+        </article>
+        <article class="plan">
+          <h3>Free</h3>
+          <p class="price">$0</p>
+          <p class="plan-sub">Hosted history for one workflow.</p>
+          <ul><li>1 workflow</li><li>30-day history</li><li>Audit diffs</li></ul>
+          <span class="btn btn-ghost btn-block btn-disabled" aria-disabled="true">Coming soon</span>
+        </article>
+        <article class="plan plan-featured">
+          <p class="plan-flag">Recommended</p>
+          <h3>Pro</h3>
+          <p class="price">$49<span>/month</span></p>
+          <p class="plan-sub">For teams running agents in production.</p>
+          <ul><li>3 workflows, full history</li><li>Live cost share per agent</li><li>Email and Slack alerts</li><li>PDF reports</li></ul>
+          <span class="btn btn-primary btn-block btn-disabled" aria-disabled="true">Coming soon</span>
+        </article>
+        <article class="plan">
+          <h3>Agency</h3>
+          <p class="price">$299<span>/month</span></p>
+          <p class="plan-sub">For consultancies auditing client systems.</p>
+          <ul><li>20 workflows</li><li>White-label PDFs</li><li>Client workspaces</li><li>Everything in Pro</li></ul>
+          <span class="btn btn-ghost btn-block btn-disabled" aria-disabled="true">Coming soon</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-alt" id="faq">
+    <div class="wrap faq-wrap">
+      <div class="section-head section-head-left">
+        <p class="eyebrow">FAQ</p>
+        <h2 class="h2">Questions, answered.</h2>
+        <p class="body">More in the <a href="https://github.com/Vijayesvar/prune/tree/main/docs">documentation</a>.</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Does Prune change my code or my production system?</summary>
+          <p>No. Prune only reads your workflow, runs experiments against your evaluation tasks, and writes files into its own output folder: a report, a lock file and, where the framework allows, a patch you can review and apply yourself.</p>
+        </details>
+        <details>
+          <summary>How much does an audit cost in model calls?</summary>
+          <p>Run <code>prune audit --dry-run</code> for an estimate before anything is spent, and set <code>budget_usd</code> as a hard cap. Tool results are recorded once and replayed, and only noisy tasks get extra repeats.</p>
+        </details>
+        <details>
+          <summary>What if my outputs are noisy?</summary>
+          <p>Every variant runs on the same tasks as the full team, and Prune compares them pairwise with bootstrap confidence intervals. When the evidence isn't strong enough, the verdict is "not enough evidence", never a guess.</p>
+        </details>
+        <details>
+          <summary>Which frameworks are supported?</summary>
+          <p>LangGraph, CrewAI, the OpenAI Agents SDK and plain Python functions. Evaluation tasks can be written by hand or imported from LangSmith, OpenTelemetry and Opik traces.</p>
+        </details>
+        <details>
+          <summary>Do I need an evaluation set?</summary>
+          <p>You need tasks and a way to score them. Prune supports Python scorers, reference answers and a calibrated LLM judge, and can build a stratified task set from your traces.</p>
+        </details>
+        <details>
+          <summary>Is it really open source?</summary>
+          <p>Yes. The CLI, the engine, every adapter and the GitHub Action are MIT licensed and on PyPI as <code>prune-agents</code>. The optional hosted app is a separate paid service.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="final">
+    <div class="final-glow" aria-hidden="true"></div>
+    <div class="wrap final-inner">
+      <h2 class="h2">Find out what your agents are really worth.</h2>
+      <p class="body center">One command to install. One command to audit.</p>
+      <div class="install install-center" role="group" aria-label="Install command">
+        <span class="install-prompt" aria-hidden="true">$</span>
+        <code id="install-final">pip install prune-agents</code>
+        <button class="copy" type="button" data-copy="install-final" aria-label="Copy install command">
+          <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15"><path fill="currentColor" d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2Zm2-.5a.5.5 0 0 0-.5.5v8a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V2a.5.5 0 0 0-.5-.5H6ZM2 5.5a.5.5 0 0 0-.5.5v8a.5.5 0 0 0 .5.5h6a.5.5 0 0 0 .5-.5V13H10v1a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1v1.5H2Z"/></svg>
+          <span class="copy-label">Copy</span>
+        </button>
+      </div>
+      <div class="cta cta-center">
+        <a class="btn btn-primary" href="https://github.com/Vijayesvar/prune/blob/main/docs/quickstart.md">Read the quickstart</a>
+        <a class="btn btn-ghost" href="https://github.com/Vijayesvar/prune">View on GitHub</a>
       </div>
     </div>
   </section>
 </main>
 
 <footer class="footer">
-  <div class="wrap footer-inner">
-    <span><img src="/favicon.svg" alt="" width="20" height="20"> Prune</span>
-    <span>Open source under the MIT licence.</span>
-    <a href="https://github.com/Vijayesvar/prune">GitHub</a>
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="/"><img src="/favicon.svg" alt="" width="24" height="24"><span>Prune</span></a>
+      <p class="dim">Find the agents your AI team doesn't need, prove it, and ship a smaller team.</p>
+    </div>
+    <nav aria-label="Product">
+      <h4>Product</h4>
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#ci">GitHub Action</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <nav aria-label="Resources">
+      <h4>Resources</h4>
+      <a href="https://github.com/Vijayesvar/prune/blob/main/docs/quickstart.md">Quickstart</a>
+      <a href="https://github.com/Vijayesvar/prune/tree/main/docs">Documentation</a>
+      <a href="https://github.com/Vijayesvar/prune/blob/main/docs/benchmarks.md">Benchmarks</a>
+      <a href="https://github.com/Vijayesvar/prune/blob/main/docs/concepts.md">Concepts</a>
+    </nav>
+    <nav aria-label="Open source">
+      <h4>Open source</h4>
+      <a href="https://github.com/Vijayesvar/prune">GitHub</a>
+      <a href="https://pypi.org/project/prune-agents/">PyPI</a>
+      <a href="https://github.com/Vijayesvar/prune/blob/main/LICENSE">MIT licence</a>
+      <a href="https://github.com/Vijayesvar/prune/issues">Issues</a>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom">
+    <span class="dim">© 2026 Prune. Open source under the MIT licence.</span>
+    <a class="dim" href="#top">Back to top ↑</a>
   </div>
 </footer>
 
 <script>
+  function selectText(el) {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
   document.querySelectorAll("[data-copy]").forEach((btn) => {
+    const label = btn.querySelector(".copy-label");
     btn.addEventListener("click", async () => {
-      const text = document.getElementById(btn.dataset.copy).innerText;
+      const el = document.getElementById(btn.dataset.copy);
+      const text = el.innerText.trim();
+      let ok = false;
       try {
         await navigator.clipboard.writeText(text);
-        btn.textContent = "Copied";
+        ok = true;
       } catch {
-        btn.textContent = "Select and copy";
+        selectText(el);
+        try { ok = document.execCommand("copy"); } catch { ok = false; }
       }
-      setTimeout(() => (btn.textContent = "Copy"), 1600);
+      label.textContent = ok ? "Copied" : "Press Ctrl+C";
+      btn.classList.toggle("copied", ok);
+      setTimeout(() => { label.textContent = "Copy"; btn.classList.remove("copied"); }, 1800);
     });
   });
 </script>
