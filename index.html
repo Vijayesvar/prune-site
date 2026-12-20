@@ -386,7 +386,7 @@ prune dataset build --size 50 --by agent</code><button class="copy" type="button
           <h3>Audit your team</h3>
           <div class="codebox"><code id="qs4">prune audit --dry-run
 prune audit</code><button class="copy" type="button" data-copy="qs4" aria-label="Copy audit commands"><span class="copy-label">Copy</span></button></div>
-          <p class="fine"><code>--dry-run</code> estimates the cost first; <code>budget_usd</code> caps it.</p>
+          <p class="fine">Prune uses your own model API key. An audit runs your agents on your tasks, so you pay your provider directly. Run <code>--dry-run</code> first to see the estimate. <code>budget_usd</code> caps the spend.</p>
         </li>
       </ol>
     </div>
@@ -418,6 +418,10 @@ prune audit</code><button class="copy" type="button" data-copy="qs4" aria-label=
         <details>
           <summary>Does Prune change my code or my production system?</summary>
           <p>No. Prune only reads your workflow, runs experiments against your evaluation tasks, and writes files into its own output folder: a report, a lock file and, where the framework allows, a patch you can review and apply yourself.</p>
+        </details>
+        <details>
+          <summary>Do I need my own API key? Who pays for the model calls?</summary>
+          <p>Prune uses your own model API key. An audit runs your agents on your tasks, so you pay your provider directly. Run <code>--dry-run</code> first to see the estimate. The bundled example needs no key: it runs on a simulated model.</p>
         </details>
         <details>
           <summary>How much does an audit cost in model calls?</summary>
