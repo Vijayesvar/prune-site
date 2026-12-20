@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prune — cut the agents your AI team doesn't need</title>
-<meta name="description" content="Prune runs controlled experiments on your multi-agent system, proves which agents add nothing, and hands you a smaller, cheaper team. Open source. pip install prune-agents.">
-<meta property="og:title" content="Prune — cut the agents your AI team doesn't need">
+<title>Prune — find out what each agent in your team is worth</title>
+<meta name="description" content="Prune removes each agent in your multi-agent system in turn, reruns your tasks and measures what changes: cut the agents that add nothing, find the ones that hurt. Open source. pip install prune-agents.">
+<meta property="og:title" content="Prune — find out what each agent in your team is worth">
 <meta property="og:description" content="Leave-one-out experiments and paired statistics that prove which agents you can cut. Open source, MIT. pip install prune-agents.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://prune-agents.vercel.app/">
@@ -38,7 +38,6 @@
       <a href="/case-studies">Case studies</a>
       <a href="#features">Features</a>
       <a href="#ci">CI</a>
-      <a href="#pricing">Pricing</a>
       <a href="https://github.com/Vijayesvar/prune/tree/main/docs">Docs</a>
     </nav>
     <div class="nav-cta">
@@ -59,10 +58,10 @@
     <div class="hero-grid-bg" aria-hidden="true"></div>
     <div class="wrap hero-inner">
       <p class="pill"><span class="dot" aria-hidden="true"></span> Open source · MIT · Python 3.11+</p>
-      <h1>Cut the agents your <br class="br-lg"><span class="grad">AI team doesn't need.</span></h1>
+      <h1>Find out what each agent in your team <br class="br-lg"><span class="grad">is actually worth.</span></h1>
       <p class="lede">Multi-agent systems only grow. Prune removes each agent in turn, reruns your
-        evaluation tasks, and proves with paired statistics which ones add nothing. You ship a
-        smaller, cheaper team that has been validated as a whole.</p>
+        tasks and measures what changes with paired statistics. Cut the agents that add nothing,
+        catch the ones that make results worse, and check again on every pull request.</p>
 
       <div class="install" role="group" aria-label="Install command">
         <span class="install-prompt" aria-hidden="true">$</span>
@@ -77,17 +76,18 @@
         <a class="btn btn-primary" href="#start">Run your first audit <span aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="https://github.com/Vijayesvar/prune">Star on GitHub</a>
       </div>
+      <a class="hero-proof" href="/case-studies"><strong>Real result:</strong> LangGraph's own supervisor quickstart got 12 of 12 answers right without its math agent, up from 9, on gpt-4o-mini. <span aria-hidden="true">→</span></a>
       <p class="hero-note">Try it on the bundled example with a simulated model: no API key, no cost.</p>
     </div>
 
     <!-- Product visual -->
     <div class="wrap">
-      <div class="product" aria-label="Example Prune audit report for a five-agent support team">
+      <div class="product" aria-label="Example Prune audit report for a five-agent support team, produced with the simulated model">
         <div class="window">
           <div class="window-bar">
             <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="window-title">.prune/latest/report.html</span>
-            <span class="window-badge">Validated</span>
+            <span class="window-badge">Example output · simulated model</span>
           </div>
           <div class="report">
             <div class="report-head">
@@ -312,8 +312,8 @@
   <section class="section" id="ci">
     <div class="wrap split split-ci">
       <div>
-        <p class="eyebrow">Continuous pruning</p>
-        <h2 class="h2">Keep teams lean on every pull request.</h2>
+        <p class="eyebrow">On every pull request</p>
+        <h2 class="h2">Catch cost and quality regressions before they merge.</h2>
         <p class="body">The GitHub Action reruns a quick audit when a pull request touches your agents.
           It posts a single comment when cost per task rose past your limit or an agent became safe
           to cut, and uploads the full report. Model keys stay in your repository secrets.</p>
@@ -375,56 +375,33 @@ prune audit</code><button class="copy" type="button" data-copy="qs2" aria-label=
         </li>
         <li class="qs-step">
           <span class="step-n">03</span>
-          <h3>Point it at your team</h3>
+          <h3>Build tasks from your traces</h3>
           <div class="codebox"><code id="qs3">prune init
-prune audit --dry-run
-prune audit</code><button class="copy" type="button" data-copy="qs3" aria-label="Copy project commands"><span class="copy-label">Copy</span></button></div>
-          <p class="fine"><code>prune init</code> detects your framework and writes <code>prune.yaml</code>.</p>
+prune dataset import traces.json --from langsmith
+prune dataset build --size 50 --by agent</code><button class="copy" type="button" data-copy="qs3" aria-label="Copy dataset commands"><span class="copy-label">Copy</span></button></div>
+          <p class="fine">No test set? Export real runs from LangSmith, OpenTelemetry or Opik and Prune samples tasks from them. <a href="https://github.com/Vijayesvar/prune/blob/main/docs/datasets.md">How it works</a></p>
+        </li>
+        <li class="qs-step">
+          <span class="step-n">04</span>
+          <h3>Audit your team</h3>
+          <div class="codebox"><code id="qs4">prune audit --dry-run
+prune audit</code><button class="copy" type="button" data-copy="qs4" aria-label="Copy audit commands"><span class="copy-label">Copy</span></button></div>
+          <p class="fine"><code>--dry-run</code> estimates the cost first; <code>budget_usd</code> caps it.</p>
         </li>
       </ol>
     </div>
   </section>
 
-  <!-- Pricing -->
-  <section class="section" id="pricing">
+  <!-- Hosted waitlist -->
+  <section class="section section-tight" id="hosted">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Pricing</p>
-        <h2 class="h2">The CLI is free forever.</h2>
-        <p class="body center">The hosted app <span class="soon">coming soon</span> adds audit history, diffs,
-          live cost share per agent from OpenTelemetry traces, alerts, and PDF reports. It never holds
-          your model keys and never runs your agents.</p>
-      </div>
-      <div class="plans">
-        <article class="plan">
-          <h3>Open source</h3>
-          <p class="price">$0</p>
-          <p class="plan-sub">The full CLI, every adapter, the GitHub Action.</p>
-          <ul><li>Unlimited audits</li><li>All verdicts and reports</li><li>CI pull request comments</li><li>MIT licence</li></ul>
-          <a class="btn btn-ghost btn-block" href="#start">Get started</a>
-        </article>
-        <article class="plan">
-          <h3>Free</h3>
-          <p class="price">$0</p>
-          <p class="plan-sub">Hosted history for one workflow.</p>
-          <ul><li>1 workflow</li><li>30-day history</li><li>Audit diffs</li></ul>
-          <span class="btn btn-ghost btn-block btn-disabled" aria-disabled="true">Coming soon</span>
-        </article>
-        <article class="plan plan-featured">
-          <p class="plan-flag">Recommended</p>
-          <h3>Pro</h3>
-          <p class="price">$49<span>/month</span></p>
-          <p class="plan-sub">For teams running agents in production.</p>
-          <ul><li>3 workflows, full history</li><li>Live cost share per agent</li><li>Email and Slack alerts</li><li>PDF reports</li></ul>
-          <span class="btn btn-primary btn-block btn-disabled" aria-disabled="true">Coming soon</span>
-        </article>
-        <article class="plan">
-          <h3>Agency</h3>
-          <p class="price">$299<span>/month</span></p>
-          <p class="plan-sub">For consultancies auditing client systems.</p>
-          <ul><li>20 workflows</li><li>White-label PDFs</li><li>Client workspaces</li><li>Everything in Pro</li></ul>
-          <span class="btn btn-ghost btn-block btn-disabled" aria-disabled="true">Coming soon</span>
-        </article>
+      <div class="waitlist">
+        <div>
+          <p class="eyebrow">Free and open source</p>
+          <h2 class="h3">Prune is MIT licensed, with no usage limits.</h2>
+          <p class="body">A hosted version with audit history, live cost per agent from your traces and drift alerts may follow, if teams ask for it.</p>
+        </div>
+        <a class="btn btn-ghost" href="https://github.com/Vijayesvar/prune/issues/2">Hosted version: join the waitlist <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -468,7 +445,7 @@ prune audit</code><button class="copy" type="button" data-copy="qs3" aria-label=
         </details>
         <details>
           <summary>Is it really open source?</summary>
-          <p>Yes. The CLI, the engine, every adapter and the GitHub Action are MIT licensed and on PyPI as <code>prune-agents</code>. The optional hosted app is a separate paid service.</p>
+          <p>Yes. The CLI, the engine, every adapter and the GitHub Action are MIT licensed and on PyPI as <code>prune-agents</code>. A hosted version may follow if teams ask for it; the open-source tool has no limits either way.</p>
         </details>
       </div>
     </div>
@@ -507,7 +484,7 @@ prune audit</code><button class="copy" type="button" data-copy="qs3" aria-label=
       <a href="#how">How it works</a>
       <a href="#features">Features</a>
       <a href="#ci">GitHub Action</a>
-      <a href="#pricing">Pricing</a>
+      <a href="https://github.com/Vijayesvar/prune/issues/2">Hosted waitlist</a>
     </nav>
     <nav aria-label="Resources">
       <h4>Resources</h4>
