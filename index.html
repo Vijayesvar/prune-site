@@ -336,8 +336,8 @@
         </article>
         <article class="card">
           <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/></svg></div>
-          <h3>Evals from your traces</h3>
-          <p>Import LangSmith, OpenTelemetry or Opik traces and turn them into a stratified task set in one command.</p>
+          <h3>Start from your traces</h3>
+          <p>Point <code>prune traces</code> at a LangSmith, OpenTelemetry or Opik export to find agents that never run, with no model calls. The same export becomes a stratified task set in one command.</p>
         </article>
         <article class="card">
           <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
@@ -420,11 +420,12 @@ prune audit</code><button class="copy" type="button" data-copy="qs2" aria-label=
         </li>
         <li class="qs-step">
           <span class="step-n">03</span>
-          <h3>Build tasks from your traces</h3>
+          <h3>Start from your traces</h3>
           <div class="codebox"><code id="qs3">prune init
+prune traces traces.json --from langsmith
 prune dataset import traces.json --from langsmith
-prune dataset build --size 50 --by agent</code><button class="copy" type="button" data-copy="qs3" aria-label="Copy dataset commands"><span class="copy-label">Copy</span></button></div>
-          <p class="fine">No test set? Export real runs from LangSmith, OpenTelemetry or Opik and Prune samples tasks from them. <a href="https://github.com/Vijayesvar/prune/blob/main/docs/datasets.md">How it works</a></p>
+prune dataset build --size 50 --by agent</code><button class="copy" type="button" data-copy="qs3" aria-label="Copy trace commands"><span class="copy-label">Copy</span></button></div>
+          <p class="fine"><code>prune traces</code> finds agents that never run: free, no model calls, no test set. Then <code>prune dataset</code> samples audit tasks from the same export. <a href="https://github.com/Vijayesvar/prune#free-first-check-dead-agents">Dead-agent check</a> · <a href="https://github.com/Vijayesvar/prune/blob/main/docs/datasets.md">Building tasks</a></p>
         </li>
         <li class="qs-step">
           <span class="step-n">04</span>
@@ -508,7 +509,7 @@ prune audit</code><button class="copy" type="button" data-copy="qs4" aria-label=
         </details>
         <details>
           <summary>Do I need an evaluation set?</summary>
-          <p>You need tasks and a way to score them. Prune supports Python scorers, reference answers and a calibrated LLM judge, and can build a stratified task set from your traces.</p>
+          <p>Not for the first check: <code>prune traces</code> finds agents that never run from your exported traces alone, with no model calls. For an audit you need tasks and a way to score them. Prune supports Python scorers, reference answers and a calibrated LLM judge, and can build a stratified task set from your traces.</p>
         </details>
         <details>
           <summary>Is it really open source?</summary>
