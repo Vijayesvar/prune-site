@@ -71,7 +71,9 @@
     <li><strong>Model:</strong> gpt-4o-mini for every agent, and as the LLM judge where one is used.</li>
     <li><strong>Upstream code:</strong> the CrewAI crews load from crewAI-examples at a pinned commit
       (<code>da94a91</code>), unchanged apart from the model. The supervisor is the
-      <code>langgraph-supervisor</code> 0.0.31 README quickstart. Details in
+      <code>langgraph-supervisor</code> 0.0.31 README quickstart, with gpt-4o-mini in place of the
+      README's gpt-4o. Both upstream repositories are now archived on GitHub, so these are templates
+      people still copy, not maintained projects. Details in
       <a href="https://github.com/Vijayesvar/prune/tree/main/case-studies">case-studies/</a>.</li>
     <li><strong>Method:</strong> every task runs with the full team and with each removable agent taken
       out, 2 to 3 times. Quality changes are paired by task with bootstrap intervals. An agent is
@@ -88,7 +90,8 @@
     question straight to the math expert. The math expert has no data, so it asked the user for the
     headcount, and the team never answered. Without the math expert, the supervisor has to go to the
     research expert, which looks the number up and does the arithmetic itself: 12 of 12, quality
-    +0.25 (interval +0.08 to +0.50).</p>
+    +0.25 (interval +0.08 to +0.50). Its prompt says "Do not do any math", so the better result
+    comes from an agent ignoring its own instructions.</p>
   <div class="note"><p>Removing the agent costs 7% more, because the research expert now does more work.
     Prune reports that as "raises cost by about 7% and improves quality", not as a saving. This is
     really a routing failure: a better supervisor prompt might fix it too. Prune found it by
