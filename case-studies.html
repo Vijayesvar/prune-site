@@ -6,7 +6,7 @@
 <title>Prune case studies: every verdict on three public agent templates</title>
 <meta name="description" content="Prune audited LangGraph's supervisor quickstart and two of CrewAI's own example crews on gpt-4o-mini, plus four example teams. Every verdict, interval and audit cost, including the audits that cut nothing.">
 <meta property="og:title" content="We audited three public agent templates. Here is every verdict.">
-<meta property="og:description" content="gpt-4o-mini, seven audits, $0.32 in total. An 84% cheaper coding crew, a 42% cheaper CrewAI game builder, and a LangGraph supervisor that got more answers right without its math agent.">
+<meta property="og:description" content="gpt-4o-mini, seven audits, $0.35 in total. An 84% cheaper coding crew, a CrewAI game builder that ran as well without both QA reviewers, and a LangGraph supervisor that got more answers right without its math agent.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://prune-agents.vercel.app/case-studies">
 <meta name="twitter:card" content="summary">
@@ -43,7 +43,7 @@
   <p class="lede">Prune removes one agent at a time from a multi-agent team, reruns the same tasks, and
     keeps a cut only when paired statistics show quality holds. We ran it on gpt-4o-mini against
     LangGraph's supervisor quickstart, two of CrewAI's own example crews, and Prune's four example
-    teams. All seven audits together cost $0.32.</p>
+    teams. All seven audits together cost $0.35.</p>
   <p class="byline">Every number comes from public GitHub Actions runs, linked under the table. Intervals are 90%.</p>
 
   <div class="tbl">
@@ -51,17 +51,19 @@
       <thead><tr><th>Team</th><th>Scored by</th><th>Quality: full → after the cut</th><th>Cut</th><th>Cost</th><th>Audit</th></tr></thead>
       <tbody>
         <tr><td>Coding crew (CrewAI)</td><td>hidden unit tests</td><td class="n">0.953 → 0.986</td><td><span class="tag t-cut">planner, tester, critic</span></td><td class="n">−84%</td><td class="n">$0.053</td></tr>
-        <tr><td>Game builder (crewAI-examples)</td><td>runs the game, plus judge</td><td class="n">0.994 → 0.988</td><td><span class="tag t-cut">chief QA engineer</span></td><td class="n">−42%</td><td class="n">$0.073</td></tr>
+        <tr><td>Game builder (crewAI-examples)</td><td>runs the game, plus judge</td><td class="n">1.000 → 1.000</td><td><span class="tag t-cut">both QA engineers</span></td><td class="n">−74%</td><td class="n">$0.108</td></tr>
         <tr><td>Supervisor (langgraph-supervisor)</td><td>exact numeric answer</td><td class="n">0.750 → 1.000</td><td><span class="tag t-cut">math expert</span></td><td class="n">+7%</td><td class="n">$0.020</td></tr>
         <tr><td>Research team (LangGraph)</td><td>facts, plus judge</td><td class="n">1.000 → 1.000</td><td><span class="tag t-cut">web researcher, writer</span></td><td class="n">−46%</td><td class="n">$0.025</td></tr>
         <tr><td>Screenplay writer (crewAI-examples)</td><td>format, plus judge</td><td class="n">0.925</td><td><span class="tag t-none">nothing</span></td><td class="n">—</td><td class="n">$0.061</td></tr>
-        <tr><td>Support team (plain Python)</td><td>decision, policy rules, judge</td><td class="n">0.938</td><td><span class="tag t-none">nothing</span></td><td class="n">—</td><td class="n">$0.061</td></tr>
+        <tr><td>Support team (plain Python)</td><td>decision, policy rules, judge</td><td class="n">0.927 → 0.938</td><td><span class="tag t-cut">reviewer</span></td><td class="n">−27%</td><td class="n">$0.059</td></tr>
         <tr><td>Support team (OpenAI Agents SDK)</td><td>decision, policy rules, judge</td><td class="n">0.927</td><td><span class="tag t-keep">reviewer never ran</span></td><td class="n">—</td><td class="n">$0.027</td></tr>
       </tbody>
     </table>
   </div>
   <p>Runs: <a href="https://github.com/Vijayesvar/prune/actions/runs/50614598677">public templates</a>,
-    <a href="https://github.com/Vijayesvar/prune/actions/runs/50614594488">example teams</a>. Each run's
+    <a href="https://github.com/Vijayesvar/prune/actions/runs/50614594488">example teams</a>, and the reruns with stricter
+    scoring for the <a href="https://github.com/Vijayesvar/prune/actions/runs/50619474600">game builder</a> and the
+    <a href="https://github.com/Vijayesvar/prune/actions/runs/50619478719">plain-Python support team</a>. Each run's
     artifacts hold the full report, <code>results.json</code> and every output.</p>
 
   <h2>How the audits ran</h2>
@@ -94,19 +96,20 @@
   <p>The research expert is essential (quality −0.75 without it). The supervisor routes all work, so it
     is not removable.</p>
 
-  <h2>CrewAI game builder: the chief QA engineer adds nothing measurable</h2>
+  <h2>CrewAI game builder: the two QA reviewers changed nothing measurable, but the test is easy</h2>
   <p>A senior engineer writes a terminal game, a QA engineer checks it, and a chief QA engineer reviews
-    it again. We scored six games by running each one on scripted input (weight 2) and with the
-    judge on the game's rules (weight 1).</p>
+    it again. We scored ten games by running each one on scripted input (weight 2) and with a strict
+    judge that lists every rule in the request and checks each one (weight 1).</p>
   <ul>
-    <li><strong>Chief QA engineer: safe to cut.</strong> Quality 0.994 → 0.988 (−0.006, interval −0.017 to
-      0.000), 42% cheaper, and it passed final validation.</li>
-    <li><strong>Senior engineer:</strong> safe to cut on its own (+0.006), but removing it together with the
-      chief QA engineer failed final validation, so the recommendation keeps it.</li>
-    <li><strong>QA engineer:</strong> not enough evidence (−0.085, interval −0.222 to 0.000).</li>
+    <li><strong>Both QA engineers: safe to cut together.</strong> Quality stayed at 1.000 (change 0.000,
+      interval 0.000 to 0.000), 74% cheaper, and the smaller crew passed final validation.</li>
+    <li><strong>Senior engineer:</strong> safe to cut on its own (−0.005, interval −0.015 to 0.000), but the
+      combination Prune validated keeps it.</li>
   </ul>
-  <p>Six tasks and a near-perfect baseline make this a small result. It says that on gpt-4o-mini, for
-    games this size, the second review pass did not change the code in a way the tests could see.</p>
+  <p>Read this as weak evidence. The full crew scored full marks on every game, so these games are too
+    easy to show what a reviewer adds. It says that on gpt-4o-mini, for games this size, the review
+    passes did not change the code in a way the tests or the judge could see. An earlier run on six
+    games with a more lenient judge cut only the chief QA engineer (42% cheaper).</p>
 
   <h2>CrewAI screenplay writer: nothing to cut, and why</h2>
   <p>An analyst summarises a forum discussion, a scriptwriter turns it into dialogue and a formatter
@@ -128,10 +131,11 @@
     <li><strong>Research team (LangGraph): 46% cheaper, but weak evidence.</strong> gpt-4o-mini answers every
       task perfectly with or without any one agent, so these tasks are too easy to tell the agents
       apart. Removing a third agent with the two cut drops quality sharply, and Prune stops there.</li>
-    <li><strong>Support team (plain Python): nothing cut.</strong> The researcher and policy checker are
-      needed: without the researcher, policy violations go up. The reviewer is "not
-      enough evidence" (−0.031, interval −0.087 to +0.017). On the open model qwen2.5:7b the same
-      reviewer was a validated cut, so the answer depends on the model.</li>
+    <li><strong>Support team (plain Python): the reviewer, 27% cheaper.</strong> Quality 0.927 → 0.938 (+0.010,
+      interval −0.017 to +0.042), validated. The researcher and policy checker are needed: without
+      either, policy violations go up. An earlier run said "not enough evidence" for the reviewer,
+      but its judge was scoring the whole output, including the list of agents that ran; it now
+      scores only the reply. The free model qwen2.5:7b reached the same cut.</li>
     <li><strong>Support team (OpenAI Agents SDK): the reviewer never ran.</strong> It made no model or
       tool call in 32 runs of the full team, because the writer never hands off to it. Prune reports
       this from the traces, at no extra cost, rather than calling it a saving.</li>
@@ -140,8 +144,8 @@
   <h2>What the LLM judge does and does not decide</h2>
   <p>A cut is only as good as the score behind it, so the headline results do not rest on an LLM
     judge: the coding crew is scored by unit tests, the supervisor by exact answers, and the game
-    builder mostly by running the game. The judge matters for the screenplay writer and the support
-    teams, none of which produced a cut.</p>
+    builder mostly by running the game. The judge matters most for the screenplay writer and the support
+    teams.</p>
   <p>We have not yet checked the judge against a person. A first comparison of 20 pairs was scored by
     a second model (Claude), not by a human, and 6 of the pairs showed which agents had run, so it was
     not blind. We are not counting it. A blind human check is in progress, and this page will report
@@ -149,9 +153,11 @@
 
   <h2>What this does not show</h2>
   <ul>
-    <li>These are small, public templates with 6 to 16 tasks each, not production systems. The point is
+    <li>These are small, public templates with 10 to 16 tasks each, not production systems. The point is
       the method, which runs the same way on your team with your tasks.</li>
-    <li>One model. A cut on gpt-4o-mini is not a cut on every model, as the support team's reviewer shows.</li>
+    <li>One model. A cut on gpt-4o-mini is not a cut on every model: audit on the model you ship.</li>
+    <li>Scoring decides the answer. Two results here changed when we made the judge stricter or
+      scored the right field; both changes are described above.</li>
     <li>"Safe to cut" means no measurable loss on these tasks, within the margin, at 90% confidence. It
       does not mean the agent can never help.</li>
   </ul>
