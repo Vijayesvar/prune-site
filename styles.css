@@ -92,6 +92,8 @@ h1 { margin: 0; font-size: clamp(40px, 7vw, 76px); line-height: 1.02; letter-spa
 .lede { text-wrap: pretty; margin: 26px 0 0; max-width: 640px; font-size: clamp(17px, 2vw, 19.5px); line-height: 1.6; color: var(--muted); }
 .cta { display: flex; gap: 12px; margin-top: 22px; flex-wrap: wrap; justify-content: center; }
 .hero-note { margin: 18px 0 0; font-size: 13.5px; color: var(--dim); }
+.hero-traces { display: inline-block; margin: 12px 0 0; font-size: 14px; color: var(--dim); text-decoration: none; }
+.hero-traces:hover, .hero-traces:focus-visible { color: var(--text); text-decoration: underline; }
 
 .install { display: inline-flex; align-items: center; gap: 12px; margin-top: 36px; padding: 8px 8px 8px 18px; border-radius: 12px; background: rgba(13, 18, 21, 0.85); border: 1px solid var(--line-2); box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.02), 0 20px 50px -20px rgba(0, 0, 0, 0.8); font-family: var(--mono); font-size: 15.5px; }
 .install code { font-size: 1em; color: var(--text); background: none; border: 0; padding: 0; }
