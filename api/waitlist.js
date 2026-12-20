@@ -1,13 +1,15 @@
-// Waitlist signup: saves each email as an issue in a private GitHub repository.
+// Waitlist signup: saves each email as a private file in the project's Vercel Blob store.
 //
-// Environment (set in the Vercel project, never in this repo):
-//   WAITLIST_GITHUB_TOKEN  fine-grained token with Issues: read and write on WAITLIST_REPO only
-//   WAITLIST_REPO          optional, defaults to Vijayesvar/prune-waitlist
+// The store (prune-waitlist, private access) is connected to this project in Vercel, which
+// provides BLOB_READ_WRITE_TOKEN to this function. Private blobs cannot be read by URL; view
+// them in the Vercel dashboard under Storage, or with `vercel blob list`.
 //
 // Stored per signup: the email, an optional note, and the time. No IP address or other data.
+// One file per email address, so signing up twice keeps a single entry.
 
-const DEFAULT_REPO = "Vijayesvar/prune-waitlist";
-const EMAIL = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/;
+const { put } = require("@vercel/blob");
+
+const EMAIL = /^[^\s@<>()[\]\\,;:"/]+@[^\s@<>()[\]\\,;:"/]+\.[^\s@<>()[\]\\,;:"/]{2,}$/;
 
 function readBody(req) {
   let body = req.body;
@@ -34,37 +36,21 @@ async function handler(req, res) {
   }
   const note = String(body.note || "").replace(/\s+/g, " ").trim().slice(0, 300);
 
-  const token = process.env.WAITLIST_GITHUB_TOKEN;
-  if (!token) {
+  if (!process.env.BLOB_READ_WRITE_TOKEN) {
     return res.status(503).json({ error: "The waitlist isn't open yet. Please try again later." });
   }
-  const repo = process.env.WAITLIST_REPO || DEFAULT_REPO;
 
-  const issueBody = [
-    `Email: ${email}`,
-    note ? `Note: ${note}` : null,
-    `Signed up: ${new Date().toISOString()}`,
-    "Source: prune-agents.vercel.app waitlist form",
-  ].filter(Boolean).join("\n\n");
-
+  const record = { email, note: note || undefined, signed_up_at: new Date().toISOString(),
+                   source: "prune-agents.vercel.app waitlist form" };
   try {
-    const r = await fetch(`https://api.github.com/repos/${repo}/issues`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${token}`,
-        Accept: "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28",
-        "User-Agent": "prune-waitlist",
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ title: `Waitlist: ${email}`, body: issueBody }),
+    await put(`signups/${encodeURIComponent(email)}.json`, JSON.stringify(record, null, 2), {
+      access: "private",
+      contentType: "application/json",
+      addRandomSuffix: false,
+      allowOverwrite: true,
     });
-    if (!r.ok) {
-      console.error("waitlist: GitHub returned", r.status);
-      return res.status(502).json({ error: "Your signup couldn't be saved. Please try again later." });
-    }
   } catch (err) {
-    console.error("waitlist: request failed", err && err.message);
+    console.error("waitlist: save failed", err && err.name);
     return res.status(502).json({ error: "Your signup couldn't be saved. Please try again later." });
   }
   return res.status(200).json({ ok: true });

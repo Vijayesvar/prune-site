@@ -1,0 +1,9 @@
+{
+  "name": "prune-site",
+  "private": true,
+  "description": "Landing page for Prune, plus the waitlist signup function.",
+  "engines": { "node": "22.x" },
+  "dependencies": {
+    "@vercel/blob": "3.0.0"
+  }
+}
