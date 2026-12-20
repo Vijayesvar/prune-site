@@ -137,18 +137,15 @@
       this from the traces, at no extra cost, rather than calling it a saving.</li>
   </ul>
 
-  <h2>Checking the judge by hand</h2>
-  <p>A cut is only as good as the score behind it. We compared 20 blind pairs from the four
-    judge-scored audits, each with the full team's output and the output without one agent, in
-    random order, picking the better one or a tie without seeing scores.</p>
-  <ul>
-    <li>The judge agreed on <strong>15 of 20</strong> and never preferred the worse output.</li>
-    <li>In 4 of the 5 disagreements it gave both outputs full marks where a person saw a difference. Its
-      failure mode is a ceiling, so it can miss a small loss.</li>
-    <li>That is below the 80% Prune asks for before trusting judge-only verdicts. The headline cuts do not
-      rest on it: the coding crew is scored by unit tests, the supervisor by exact answers, and the game
-      builder mostly by running the game.</li>
-  </ul>
+  <h2>What the LLM judge does and does not decide</h2>
+  <p>A cut is only as good as the score behind it, so the headline results do not rest on an LLM
+    judge: the coding crew is scored by unit tests, the supervisor by exact answers, and the game
+    builder mostly by running the game. The judge matters for the screenplay writer and the support
+    teams, none of which produced a cut.</p>
+  <p>We have not yet checked the judge against a person. A first comparison of 20 pairs was scored by
+    a second model (Claude), not by a human, and 6 of the pairs showed which agents had run, so it was
+    not blind. We are not counting it. A blind human check is in progress, and this page will report
+    its result, whatever it is.</p>
 
   <h2>What this does not show</h2>
   <ul>

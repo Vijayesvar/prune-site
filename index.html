@@ -241,7 +241,7 @@
         <div class="stat"><span class="stat-n">12<small>/12</small></span><span class="stat-l">right answers, up from 9<br><span class="dim">LangGraph supervisor quickstart, math agent removed</span></span></div>
         <div class="stat"><span class="stat-n">$0.32</span><span class="stat-l">for all seven audits<br><span class="dim">gpt-4o-mini, judge calls included</span></span></div>
       </div>
-      <p class="fine">December 2026, Prune 0.1.1. Quality changes come with 90% intervals; an LLM judge checked by hand agreed on 15 of 20 blind pairs, and the headline numbers are scored by tests and exact answers, not the judge. <a href="/case-studies">Read the case studies</a> · <a href="https://github.com/Vijayesvar/prune/blob/main/docs/benchmarks.md">full tables and run links</a>.</p>
+      <p class="fine">December 2026, Prune 0.1.1. Quality changes come with 90% intervals. The headline numbers are scored by unit tests, running the game and exact answers, not by an LLM judge. <a href="/case-studies">Read the case studies</a> · <a href="https://github.com/Vijayesvar/prune/blob/main/docs/benchmarks.md">full tables and run links</a>.</p>
 
       <div class="callout">
         <div class="callout-copy">
@@ -456,7 +456,7 @@ prune audit</code><button class="copy" type="button" data-copy="qs3" aria-label=
         </details>
         <details>
           <summary>Can I trust the LLM judge?</summary>
-          <p>Check it. In a blind hand check of 20 pairs, the judge agreed on 15 and never preferred the worse output; its misses were giving full marks to both. That is under the 80% Prune asks for before trusting judge-only verdicts, so prefer tests, exact answers or rules where you can, and run <code>prune calibrate</code> on yours.</p>
+          <p>Not without checking it. Prefer unit tests, exact answers or rules where you can, which is why the headline results here use them. Where you need a judge, run <code>prune calibrate</code> and look at its disagreements before trusting judge-only verdicts. Our own hand check of the judge used in these case studies is in progress; the write-up says where it stands.</p>
         </details>
         <details>
           <summary>Which frameworks are supported?</summary>
