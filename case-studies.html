@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prune case studies: every verdict on three public agent templates</title>
+<meta name="description" content="Prune audited LangGraph's supervisor quickstart and two of CrewAI's own example crews on gpt-4o-mini, plus four example teams. Every verdict, interval and audit cost, including the audits that cut nothing.">
+<meta property="og:title" content="We audited three public agent templates. Here is every verdict.">
+<meta property="og:description" content="gpt-4o-mini, seven audits, $0.32 in total. An 84% cheaper coding crew, a 42% cheaper CrewAI game builder, and a LangGraph supervisor that got more answers right without its math agent.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://prune-agents.vercel.app/case-studies">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#07090b">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/" aria-label="Prune home">
+      <img src="/favicon.svg" alt="" width="26" height="26">
+      <span>Prune</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="/#how">How it works</a>
+      <a href="/#results">Results</a>
+      <a href="/case-studies">Case studies</a>
+      <a href="https://github.com/Vijayesvar/prune/tree/main/docs">Docs</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-sm" href="/#start">Get started</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<article class="article">
+  <p class="eyebrow">Case studies · Prune 0.1.1 · December 2026</p>
+  <h1>We audited three public agent templates. Here is every verdict.</h1>
+  <p class="lede">Prune removes one agent at a time from a multi-agent team, reruns the same tasks, and
+    keeps a cut only when paired statistics show quality holds. We ran it on gpt-4o-mini against
+    LangGraph's supervisor quickstart, two of CrewAI's own example crews, and Prune's four example
+    teams. All seven audits together cost $0.32.</p>
+  <p class="byline">Every number comes from public GitHub Actions runs, linked under the table. Intervals are 90%.</p>
+
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Team</th><th>Scored by</th><th>Quality: full → after the cut</th><th>Cut</th><th>Cost</th><th>Audit</th></tr></thead>
+      <tbody>
+        <tr><td>Coding crew (CrewAI)</td><td>hidden unit tests</td><td class="n">0.953 → 0.986</td><td><span class="tag t-cut">planner, tester, critic</span></td><td class="n">−84%</td><td class="n">$0.053</td></tr>
+        <tr><td>Game builder (crewAI-examples)</td><td>runs the game, plus judge</td><td class="n">0.994 → 0.988</td><td><span class="tag t-cut">chief QA engineer</span></td><td class="n">−42%</td><td class="n">$0.073</td></tr>
+        <tr><td>Supervisor (langgraph-supervisor)</td><td>exact numeric answer</td><td class="n">0.750 → 1.000</td><td><span class="tag t-cut">math expert</span></td><td class="n">+7%</td><td class="n">$0.020</td></tr>
+        <tr><td>Research team (LangGraph)</td><td>facts, plus judge</td><td class="n">1.000 → 1.000</td><td><span class="tag t-cut">web researcher, writer</span></td><td class="n">−46%</td><td class="n">$0.025</td></tr>
+        <tr><td>Screenplay writer (crewAI-examples)</td><td>format, plus judge</td><td class="n">0.925</td><td><span class="tag t-none">nothing</span></td><td class="n">—</td><td class="n">$0.061</td></tr>
+        <tr><td>Support team (plain Python)</td><td>decision, policy rules, judge</td><td class="n">0.938</td><td><span class="tag t-none">nothing</span></td><td class="n">—</td><td class="n">$0.061</td></tr>
+        <tr><td>Support team (OpenAI Agents SDK)</td><td>decision, policy rules, judge</td><td class="n">0.927</td><td><span class="tag t-keep">reviewer never ran</span></td><td class="n">—</td><td class="n">$0.027</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Runs: <a href="https://github.com/Vijayesvar/prune/actions/runs/50614598677">public templates</a>,
+    <a href="https://github.com/Vijayesvar/prune/actions/runs/50614594488">example teams</a>. Each run's
+    artifacts hold the full report, <code>results.json</code> and every output.</p>
+
+  <h2>How the audits ran</h2>
+  <ul>
+    <li><strong>Model:</strong> gpt-4o-mini for every agent, and as the LLM judge where one is used.</li>
+    <li><strong>Upstream code:</strong> the CrewAI crews load from crewAI-examples at a pinned commit
+      (<code>da94a91</code>), unchanged apart from the model. The supervisor is the
+      <code>langgraph-supervisor</code> 0.0.31 README quickstart. Details in
+      <a href="https://github.com/Vijayesvar/prune/tree/main/case-studies">case-studies/</a>.</li>
+    <li><strong>Method:</strong> every task runs with the full team and with each removable agent taken
+      out, 2 to 3 times. Quality changes are paired by task with bootstrap intervals. An agent is
+      safe to cut when the low end of its interval stays above −0.05 and every constraint holds.
+      Candidates are then combined, and the final team is rerun three times on every task.</li>
+    <li><strong>Budget:</strong> each audit was capped at $0.60. None came close.</li>
+  </ul>
+
+  <h2>LangGraph supervisor: the team got more answers right without its math agent</h2>
+  <p>The quickstart has a supervisor, a research expert with a headcount search tool, and a math expert
+    with add and multiply tools. We asked 12 questions about 2024 FAANG headcounts, such as "If
+    Netflix grew its 2024 headcount tenfold, how many employees would it have?"</p>
+  <p>The full team got 9 of 12 right. On the other 3, on all three repeats, the supervisor sent the
+    question straight to the math expert. The math expert has no data, so it asked the user for the
+    headcount, and the team never answered. Without the math expert, the supervisor has to go to the
+    research expert, which looks the number up and does the arithmetic itself: 12 of 12, quality
+    +0.25 (interval +0.08 to +0.50).</p>
+  <div class="note"><p>Removing the agent costs 7% more, because the research expert now does more work.
+    Prune reports that as "raises cost by about 7% and improves quality", not as a saving. This is
+    really a routing failure: a better supervisor prompt might fix it too. Prune found it by
+    measuring, without anyone reading traces.</p></div>
+  <p>The research expert is essential (quality −0.75 without it). The supervisor routes all work, so it
+    is not removable.</p>
+
+  <h2>CrewAI game builder: the chief QA engineer adds nothing measurable</h2>
+  <p>A senior engineer writes a terminal game, a QA engineer checks it, and a chief QA engineer reviews
+    it again. We scored six games by running each one on scripted input (weight 2) and with the
+    judge on the game's rules (weight 1).</p>
+  <ul>
+    <li><strong>Chief QA engineer: safe to cut.</strong> Quality 0.994 → 0.988 (−0.006, interval −0.017 to
+      0.000), 42% cheaper, and it passed final validation.</li>
+    <li><strong>Senior engineer:</strong> safe to cut on its own (+0.006), but removing it together with the
+      chief QA engineer failed final validation, so the recommendation keeps it.</li>
+    <li><strong>QA engineer:</strong> not enough evidence (−0.085, interval −0.222 to 0.000).</li>
+  </ul>
+  <p>Six tasks and a near-perfect baseline make this a small result. It says that on gpt-4o-mini, for
+    games this size, the second review pass did not change the code in a way the tests could see.</p>
+
+  <h2>CrewAI screenplay writer: nothing to cut, and why</h2>
+  <p>An analyst summarises a forum discussion, a scriptwriter turns it into dialogue and a formatter
+    cleans it up. Nothing can be cut:</p>
+  <ul>
+    <li><strong>Analyst: keep</strong> (−0.83). Its task is the only one that receives the discussion, so
+      without it the crew never sees its input and replies "Please provide the discussion".</li>
+    <li><strong>Formatter: keep</strong> (−0.46): the format checks fail without it.</li>
+    <li><strong>Scriptwriter:</strong> not enough evidence (−0.090, interval −0.173 to −0.015).</li>
+  </ul>
+  <p>One finding about the template itself: as published, its script calls <code>kickoff()</code> without
+    inputs, so its agents never receive the post they are meant to adapt. The audit passes the post in.</p>
+
+  <h2>Prune's own example teams</h2>
+  <ul>
+    <li><strong>Coding crew (CrewAI): 84% cheaper.</strong> A coder alone passes at least as many hidden unit tests
+      as the coder with a planner, tester and critic: 0.953 → 0.986 (+0.033, interval 0.000 to
+      +0.100), validated. The functions are short; planning and review pay off on larger work.</li>
+    <li><strong>Research team (LangGraph): 46% cheaper, but weak evidence.</strong> gpt-4o-mini answers every
+      task perfectly with or without any one agent, so these tasks are too easy to tell the agents
+      apart. Removing a third agent with the two cut drops quality sharply, and Prune stops there.</li>
+    <li><strong>Support team (plain Python): nothing cut.</strong> The researcher and policy checker are
+      needed: without the researcher, policy violations go up. The reviewer is "not
+      enough evidence" (−0.031, interval −0.087 to +0.017). On the open model qwen2.5:7b the same
+      reviewer was a validated cut, so the answer depends on the model.</li>
+    <li><strong>Support team (OpenAI Agents SDK): the reviewer never ran.</strong> It made no model or
+      tool call in 32 runs of the full team, because the writer never hands off to it. Prune reports
+      this from the traces, at no extra cost, rather than calling it a saving.</li>
+  </ul>
+
+  <h2>Checking the judge by hand</h2>
+  <p>A cut is only as good as the score behind it. We compared 20 blind pairs from the four
+    judge-scored audits, each with the full team's output and the output without one agent, in
+    random order, picking the better one or a tie without seeing scores.</p>
+  <ul>
+    <li>The judge agreed on <strong>15 of 20</strong> and never preferred the worse output.</li>
+    <li>In 4 of the 5 disagreements it gave both outputs full marks where a person saw a difference. Its
+      failure mode is a ceiling, so it can miss a small loss.</li>
+    <li>That is below the 80% Prune asks for before trusting judge-only verdicts. The headline cuts do not
+      rest on it: the coding crew is scored by unit tests, the supervisor by exact answers, and the game
+      builder mostly by running the game.</li>
+  </ul>
+
+  <h2>What this does not show</h2>
+  <ul>
+    <li>These are small, public templates with 6 to 16 tasks each, not production systems. The point is
+      the method, which runs the same way on your team with your tasks.</li>
+    <li>One model. A cut on gpt-4o-mini is not a cut on every model, as the support team's reviewer shows.</li>
+    <li>"Safe to cut" means no measurable loss on these tasks, within the margin, at 90% confidence. It
+      does not mean the agent can never help.</li>
+  </ul>
+
+  <h2>Run it yourself</h2>
+<pre><code>pip install "prune-agents[crewai,langgraph]" langchain-openai langgraph-supervisor==0.0.31
+git clone https://github.com/Vijayesvar/prune && cd prune
+bash case-studies/fetch_upstream.sh
+cd case-studies/game_builder
+PRUNE_EXAMPLE_MODEL=gpt-4o-mini OPENAI_API_KEY=... prune audit</code></pre>
+  <p>Or point it at your own team: <a href="https://github.com/Vijayesvar/prune/blob/main/docs/quickstart.md">quickstart</a>.
+    Found a mistake? <a href="https://github.com/Vijayesvar/prune/issues">Open an issue</a>.</p>
+</article>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="/"><img src="/favicon.svg" alt="" width="24" height="24"><span>Prune</span></a>
+      <p class="dim">Find the agents your AI team doesn't need, prove it, and ship a smaller team.</p>
+    </div>
+    <nav aria-label="Resources">
+      <h4>Resources</h4>
+      <a href="https://github.com/Vijayesvar/prune/blob/main/docs/quickstart.md">Quickstart</a>
+      <a href="https://github.com/Vijayesvar/prune/blob/main/docs/benchmarks.md">Benchmarks</a>
+      <a href="https://github.com/Vijayesvar/prune/tree/main/case-studies">Case-study code</a>
+    </nav>
+    <nav aria-label="Open source">
+      <h4>Open source</h4>
+      <a href="https://github.com/Vijayesvar/prune">GitHub</a>
+      <a href="https://pypi.org/project/prune-agents/">PyPI</a>
+      <a href="https://github.com/Vijayesvar/prune/blob/main/LICENSE">MIT licence</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

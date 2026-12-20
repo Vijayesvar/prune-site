@@ -19,9 +19,9 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="announce">
-  <a href="https://pypi.org/project/prune-agents/">
+  <a href="/case-studies">
     <span class="announce-tag">New</span>
-    Prune 0.1.0 is on PyPI
+    Prune 0.1.1: audits of LangGraph and CrewAI templates on gpt-4o-mini
     <span aria-hidden="true">→</span>
   </a>
 </div>
@@ -35,6 +35,7 @@
     <nav class="nav-links" aria-label="Main">
       <a href="#how">How it works</a>
       <a href="#results">Results</a>
+      <a href="/case-studies">Case studies</a>
       <a href="#features">Features</a>
       <a href="#ci">CI</a>
       <a href="#pricing">Pricing</a>
@@ -221,6 +222,7 @@
         <div class="verdict"><em class="chip chip-keep">keep</em><p>Clearly worse without it, or a hard constraint breaks.</p></div>
         <div class="verdict"><em class="chip chip-mute">not enough evidence</em><p>Prune says so instead of guessing.</p></div>
         <div class="verdict"><em class="chip chip-mute">not removable</em><p>Protected, has side effects, or would disconnect the team.</p></div>
+        <div class="verdict"><em class="chip chip-mute">never ran</em><p>Made no call in any full-team run. Found from the traces, at no extra cost.</p></div>
       </div>
     </div>
   </section>
@@ -230,29 +232,30 @@
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Results</p>
-        <h2 class="h2">Smaller teams. Same quality.</h2>
+        <h2 class="h2">Measured on real models, on other people's code.</h2>
+        <p class="body">Seven audits on gpt-4o-mini, three of them on official LangGraph and CrewAI templates. Every verdict is published, including the ones that cut nothing.</p>
       </div>
       <div class="stats">
-        <div class="stat"><span class="stat-n">49.9<small>%</small></span><span class="stat-l">cheaper research team<br><span class="dim">LangGraph · 2 of 5 agents cut</span></span></div>
-        <div class="stat"><span class="stat-n">24.6<small>%</small></span><span class="stat-l">cheaper support team<br><span class="dim">Plain Python · 1 of 5 cut</span></span></div>
-        <div class="stat"><span class="stat-n">20.1<small>%</small></span><span class="stat-l">cheaper coding team<br><span class="dim">CrewAI · 1 of 4 cut</span></span></div>
-        <div class="stat"><span class="stat-n">±0.000</span><span class="stat-l">quality change<br><span class="dim">in all three, validated</span></span></div>
+        <div class="stat"><span class="stat-n">84<small>%</small></span><span class="stat-l">cheaper coding team<br><span class="dim">CrewAI · 3 of 4 agents cut · unit tests 0.953 → 0.986</span></span></div>
+        <div class="stat"><span class="stat-n">42<small>%</small></span><span class="stat-l">cheaper game builder<br><span class="dim">CrewAI's own example · 1 of 3 cut · 0.994 → 0.988</span></span></div>
+        <div class="stat"><span class="stat-n">12<small>/12</small></span><span class="stat-l">right answers, up from 9<br><span class="dim">LangGraph supervisor quickstart, math agent removed</span></span></div>
+        <div class="stat"><span class="stat-n">$0.32</span><span class="stat-l">for all seven audits<br><span class="dim">gpt-4o-mini, judge calls included</span></span></div>
       </div>
-      <p class="fine">Measured on the bundled example teams with Prune's simulated model, so every number is exact and reproducible. <a href="https://github.com/Vijayesvar/prune/blob/main/docs/benchmarks.md">Method, full tables and real-model runs</a>.</p>
+      <p class="fine">December 2026, Prune 0.1.1. Quality changes come with 90% intervals; an LLM judge checked by hand agreed on 15 of 20 blind pairs, and the headline numbers are scored by tests and exact answers, not the judge. <a href="/case-studies">Read the case studies</a> · <a href="https://github.com/Vijayesvar/prune/blob/main/docs/benchmarks.md">full tables and run links</a>.</p>
 
       <div class="callout">
         <div class="callout-copy">
-          <p class="eyebrow">Why it matters</p>
-          <h3 class="h3">One-at-a-time analysis would have cut both researchers.</h3>
-          <p class="body">In the research team, removing either researcher alone changes nothing: the
-            other covers for it. Remove both and quality falls by 0.5. Prune spots the overlap, tests
-            the pair together, and keeps one.</p>
+          <p class="eyebrow">From the LangGraph quickstart</p>
+          <h3 class="h3">The supervisor kept asking the wrong agent.</h3>
+          <p class="body">On 3 of 12 questions, every time, the supervisor sent a company question to the
+            math expert, which has no data and asked the user for the number. Without the math expert,
+            the research expert looks the number up and does the arithmetic, and all 12 come out right,
+            for 7% more cost. Prune reports that trade-off instead of hiding it.</p>
         </div>
-        <div class="mini-chart" role="img" aria-label="Quality change: web researcher removed 0.0, docs researcher removed 0.0, both removed minus 0.5">
-          <div class="mc-row"><span class="mc-l">− web_researcher</span><span class="mc-track"><b class="mc-bar mc-zero"></b></span><span class="mc-v mono">±0.0</span></div>
-          <div class="mc-row"><span class="mc-l">− docs_researcher</span><span class="mc-track"><b class="mc-bar mc-zero"></b></span><span class="mc-v mono">±0.0</span></div>
-          <div class="mc-row"><span class="mc-l">− both</span><span class="mc-track"><b class="mc-bar mc-neg"></b></span><span class="mc-v mono bad">−0.5</span></div>
-          <p class="mc-cap">Quality change when removed</p>
+        <div class="mini-chart" role="img" aria-label="Correct answers out of 12: full team 9, without the math expert 12">
+          <div class="mc-row"><span class="mc-l">full team</span><span class="mc-track"><b class="mc-bar mc-pos w75"></b></span><span class="mc-v mono">9/12</span></div>
+          <div class="mc-row"><span class="mc-l">− math_expert</span><span class="mc-track"><b class="mc-bar mc-pos w100"></b></span><span class="mc-v mono">12/12</span></div>
+          <p class="mc-cap">Correct answers, gpt-4o-mini, 3 repeats each</p>
         </div>
       </div>
     </div>
@@ -448,6 +451,14 @@ prune audit</code><button class="copy" type="button" data-copy="qs3" aria-label=
           <p>Every variant runs on the same tasks as the full team, and Prune compares them pairwise with bootstrap confidence intervals. When the evidence isn't strong enough, the verdict is "not enough evidence", never a guess.</p>
         </details>
         <details>
+          <summary>Aren't these toy examples?</summary>
+          <p>Partly, and we say so. Three of the seven audits are official templates people copy (CrewAI's game builder and screenplay writer, the langgraph-supervisor quickstart), run unchanged apart from the model. They are small, which is why the results list task counts and intervals. The point is the method: the same audit runs on your team with your tasks.</p>
+        </details>
+        <details>
+          <summary>Can I trust the LLM judge?</summary>
+          <p>Check it. In a blind hand check of 20 pairs, the judge agreed on 15 and never preferred the worse output; its misses were giving full marks to both. That is under the 80% Prune asks for before trusting judge-only verdicts, so prefer tests, exact answers or rules where you can, and run <code>prune calibrate</code> on yours.</p>
+        </details>
+        <details>
           <summary>Which frameworks are supported?</summary>
           <p>LangGraph, CrewAI, the OpenAI Agents SDK and plain Python functions. Evaluation tasks can be written by hand or imported from LangSmith, OpenTelemetry and Opik traces.</p>
         </details>
@@ -502,6 +513,7 @@ prune audit</code><button class="copy" type="button" data-copy="qs3" aria-label=
       <h4>Resources</h4>
       <a href="https://github.com/Vijayesvar/prune/blob/main/docs/quickstart.md">Quickstart</a>
       <a href="https://github.com/Vijayesvar/prune/tree/main/docs">Documentation</a>
+      <a href="/case-studies">Case studies</a>
       <a href="https://github.com/Vijayesvar/prune/blob/main/docs/benchmarks.md">Benchmarks</a>
       <a href="https://github.com/Vijayesvar/prune/blob/main/docs/concepts.md">Concepts</a>
     </nav>
