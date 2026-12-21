@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prune case studies: every verdict on three public agent templates</title>
+<title>Prune case studies: every verdict on seven agent teams</title>
 <meta name="description" content="Prune audited LangGraph's supervisor quickstart and two of CrewAI's own example crews on gpt-4o-mini, plus four example teams. Every verdict, interval and audit cost, including the audits that cut nothing.">
-<meta property="og:title" content="We audited three public agent templates. Here is every verdict.">
+<meta property="og:title" content="We audited seven agent teams, three of them public templates. Here is every verdict.">
 <meta property="og:description" content="gpt-4o-mini, seven audits, $0.35 in total. A CrewAI game builder 74% cheaper without both QA reviewers, an 84% cheaper coding crew, and a LangGraph supervisor that got more answers right without its math agent.">
 <meta property="og:site_name" content="Prune">
 <meta property="og:type" content="article">
@@ -34,7 +34,7 @@
       <a href="/#how">How it works</a>
       <a href="/#results">Results</a>
       <a href="/case-studies">Case studies</a>
-      <a href="https://github.com/Vijayesvar/prune/tree/main/docs">Docs</a>
+      <a href="https://vijayesvar.github.io/prune/">Docs</a>
     </nav>
     <div class="nav-cta">
       <a class="btn btn-primary btn-sm" href="/#start">Get started</a>
@@ -45,12 +45,13 @@
 <main id="main">
 <article class="article">
   <p class="eyebrow">Case studies · Prune 0.1.1 · December 2026</p>
-  <h1>We audited three public agent templates. Here is every verdict.</h1>
+  <h1>We audited seven agent teams, three of them public templates. Here is every verdict.</h1>
   <p class="lede">Prune removes one agent at a time from a multi-agent team, reruns the same tasks, and
     keeps a cut only when paired statistics show quality holds. We ran it on gpt-4o-mini against
     LangGraph's supervisor quickstart, two of CrewAI's own example crews, and Prune's four example
     teams. All seven audits together cost $0.35.</p>
-  <p class="byline">Every number comes from public GitHub Actions runs, linked under the table. Intervals are 90%.</p>
+  <p class="byline">Every number comes from public GitHub Actions runs, linked under the table. Intervals are 90%.
+    These runs used Prune 0.1.1. They are being rerun under the 0.5 rules with 60+ tasks each on two models; this page will be updated with links to those runs.</p>
 
   <div class="tbl">
     <table>
@@ -177,7 +178,7 @@ git clone https://github.com/Vijayesvar/prune && cd prune
 bash case-studies/fetch_upstream.sh
 cd case-studies/game_builder
 PRUNE_EXAMPLE_MODEL=gpt-4o-mini OPENAI_API_KEY=... prune audit</code></pre>
-  <p>Or point it at your own team: <a href="https://github.com/Vijayesvar/prune/blob/main/docs/quickstart.md">quickstart</a>.
+  <p>Or point it at your own team: <a href="https://vijayesvar.github.io/prune/quickstart/">quickstart</a>.
     Found a mistake? <a href="https://github.com/Vijayesvar/prune/issues">Open an issue</a>.</p>
 </article>
 </main>
@@ -190,7 +191,7 @@ PRUNE_EXAMPLE_MODEL=gpt-4o-mini OPENAI_API_KEY=... prune audit</code></pre>
     </div>
     <nav aria-label="Resources">
       <h4>Resources</h4>
-      <a href="https://github.com/Vijayesvar/prune/blob/main/docs/quickstart.md">Quickstart</a>
+      <a href="https://vijayesvar.github.io/prune/quickstart/">Quickstart</a>
       <a href="https://github.com/Vijayesvar/prune/blob/main/docs/benchmarks.md">Benchmarks</a>
       <a href="https://github.com/Vijayesvar/prune/tree/main/case-studies">Case-study code</a>
     </nav>
@@ -200,6 +201,9 @@ PRUNE_EXAMPLE_MODEL=gpt-4o-mini OPENAI_API_KEY=... prune audit</code></pre>
       <a href="https://pypi.org/project/prune-agents/">PyPI</a>
       <a href="https://github.com/Vijayesvar/prune/blob/main/LICENSE">MIT licence</a>
     </nav>
+  </div>
+  <div class="wrap footer-bottom">
+    <span class="dim">© 2026 Prune. Open source under the MIT licence. Built by Vijay · <a href="https://github.com/Vijayesvar">GitHub</a> · <a href="https://x.com/Vijay_Nishanth7">X</a></span>
   </div>
 </footer>
 </body>
