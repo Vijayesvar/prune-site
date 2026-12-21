@@ -28,9 +28,9 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="announce">
-  <a href="https://github.com/Vijayesvar/prune#free-first-check-dead-agents">
+  <a href="https://github.com/Vijayesvar/prune#how-often-it-is-wrong">
     <span class="announce-tag">New</span>
-    Prune 0.3.0 is on PyPI · new: find dead agents from your traces, free
+    Prune 0.4.0 is on PyPI · new: a wrong “safe to cut” in under 1% of simulated audits
     <span aria-hidden="true">→</span>
   </a>
 </div>
@@ -478,6 +478,10 @@ prune audit</code><button class="copy" type="button" data-copy="qs4" aria-label=
         <details>
           <summary>Does Prune change my code or my production system?</summary>
           <p>No. Prune only reads your workflow, runs experiments against your evaluation tasks, and writes files into its own output folder: a report, a lock file and, where the framework allows, a patch you can review and apply yourself.</p>
+        </details>
+        <details>
+          <summary>How often is Prune wrong?</summary>
+          <p>We measure it every night by simulation: 200 audits of 50 tasks each, with noisy scores and a 2-point margin. An agent that does nothing was wrongly kept in 0% of them. An agent needed on 10% of tasks was wrongly called safe to cut in 0.5%. A needed agent ended up in the recommended cut in 0%, and at least one useless agent was cut in 90%. With fewer tasks Prune says “not enough evidence” more often rather than guess: a 2-point margin needs about 150 tasks, a 5-point margin about 60. <a href="https://github.com/Vijayesvar/prune/blob/main/docs/accuracy.md">How it's measured</a>.</p>
         </details>
         <details>
           <summary>Do I need my own API key? Who pays for the model calls?</summary>
