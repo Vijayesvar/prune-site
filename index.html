@@ -43,8 +43,8 @@
     </a>
     <nav class="nav-links" aria-label="Main">
       <a href="#how">How it works</a>
-      <a href="#cheaper">Cheaper models</a>
       <a href="#results">Results</a>
+      <a href="#accuracy">Accuracy</a>
       <a href="/case-studies">Case studies</a>
       <a href="#features">Features</a>
       <a href="#ci">CI</a>
@@ -62,6 +62,7 @@
           <a href="#how">How it works</a>
           <a href="#cheaper">Cheaper models</a>
           <a href="#results">Results</a>
+          <a href="#accuracy">Accuracy</a>
           <a href="/case-studies">Case studies</a>
           <a href="#features">Features</a>
           <a href="#ci">CI</a>
@@ -94,7 +95,7 @@
           <span class="copy-label">Copy</span>
         </button>
       </div>
-      <a class="hero-traces" href="https://github.com/Vijayesvar/prune#free-first-check-dead-agents">Have traces? Find agents that never run in 30 seconds, free. <span aria-hidden="true">→</span></a>
+      <a class="hero-traces" href="#traces">Have traces? Find agents that never run in 30 seconds, free. <span aria-hidden="true">→</span></a>
 
       <div class="cta">
         <a class="btn btn-primary" href="#start">Run your first audit <span aria-hidden="true">→</span></a>
@@ -199,15 +200,16 @@
         <h2 class="h2">An experiment, not a guess.</h2>
         <p class="body center">Every variant runs on the same tasks as the full team, with extra repeats
           where results are noisy. Each agent gets a verdict with a confidence interval, and the
-          recommended team is re-validated before you see it.</p>
+          recommended team passes a final check, on tasks the search never saw when you have enough,
+          before you see it.</p>
       </div>
 
       <div class="how">
         <ol class="steps">
-          <li><span class="step-n">01</span><div><h3>Baseline</h3><p>Run your evaluation tasks through the full team. Record quality, cost, tokens and latency per task.</p></div></li>
+          <li><span class="step-n">01</span><div><h3>Baseline</h3><p>Run your evaluation tasks through the full team. Record quality, cost, tokens and latency per task. With enough tasks, some are held back for the final check.</p></div></li>
           <li><span class="step-n">02</span><div><h3>Leave one out</h3><p>Remove each agent, rewire the team around the gap, and rerun the same tasks. Tool results are replayed, so only the agent changes.</p></div></li>
           <li><span class="step-n">03</span><div><h3>Cut together</h3><p>Agents that cover for each other are always tested as a pair. Safe cuts are combined, largest saving first.</p></div></li>
-          <li><span class="step-n">04</span><div><h3>Validate</h3><p>The smaller team runs again at full repeats. If it fails, the last cut goes back.</p></div></li>
+          <li><span class="step-n">04</span><div><h3>Final check</h3><p>The smaller team is tested once on the held-out tasks: a pass recommends it, a clear loss recommends nothing. With too few tasks to hold any back, it reruns at full repeats and the last cut goes back until one passes.</p></div></li>
         </ol>
 
         <figure class="graph" aria-label="Diagram: the support team with the reviewer agent removed">
@@ -236,20 +238,62 @@
 
       <div class="verdicts" aria-label="Verdicts">
         <div class="verdict"><em class="chip chip-cut">improves</em><p>Quality goes up without it.</p></div>
-        <div class="verdict"><em class="chip chip-cut">safe to cut</em><p>Even the pessimistic end of the interval loses less than your margin.</p></div>
+        <div class="verdict"><em class="chip chip-cut">safe to cut</em><p>Even the pessimistic end of the interval loses less than your margin, on at least 20 tasks.</p></div>
         <div class="verdict"><em class="chip chip-keep">keep</em><p>Clearly worse without it, or a hard constraint breaks.</p></div>
-        <div class="verdict"><em class="chip chip-mute">not enough evidence</em><p>Prune says so instead of guessing.</p></div>
+        <div class="verdict"><em class="chip chip-mute">not enough evidence</em><p>Too few tasks, or too wide an interval. Prune says so instead of guessing.</p></div>
         <div class="verdict"><em class="chip chip-mute">not removable</em><p>Protected, has side effects, or would disconnect the team.</p></div>
         <div class="verdict"><em class="chip chip-mute">never ran</em><p>Made no call in any full-team run. Found from the traces, at no extra cost.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- Cheaper models -->
-  <section class="section" id="cheaper">
+  <!-- Free first check -->
+  <section class="section" id="traces">
     <div class="wrap split">
       <div>
-        <p class="eyebrow">New in 0.2.0</p>
+        <p class="eyebrow">Free first check · new in 0.3.0</p>
+        <h2 class="h2">Find the agents that never run. From traces you already have.</h2>
+        <p class="body">Before any experiment, compare the agents your code defines with the agents that
+          actually show up in production. <code>prune traces</code> reads a LangSmith, OpenTelemetry or
+          Opik export and flags every agent that was never called. No test set, no model calls,
+          nothing charged.</p>
+        <ul class="checks">
+          <li><b>dead:</b> in the team definition, but no call in any run</li>
+          <li><b>rare, errors, empty:</b> called in under 5% of runs, or failing or returning nothing in over 20% of calls</li>
+          <li>Separates agents nothing routed to from agents that were routed to but never ran</li>
+          <li><code>--fail-on-idle</code> exits 3, so it works in CI and cron</li>
+        </ul>
+      </div>
+      <div class="tr">
+        <div class="window">
+          <div class="window-bar">
+            <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="window-title">prune traces</span>
+            <span class="window-badge">Real traces · gpt-4o-mini</span>
+          </div>
+<pre class="tr-pre"><code><span class="t-p">$</span> prune traces traces.otel.json --from otel
+<span class="t-d">Prune traces: support_agents (32 runs)</span>
+<span class="t-d">Agent       Status  Runs called  Token share</span>
+triage      <span class="t-g">ok</span>          32 / 32          13%
+researcher  <span class="t-g">ok</span>          32 / 32          38%
+writer      <span class="t-g">ok</span>          32 / 32          49%
+reviewer    <span class="t-r">dead</span>         0 / 32           0%
+
+<span class="t-r">dead:</span> reviewer is in your team definition but made
+no call in 32 of 32 runs. Never routed: nothing sent
+work to it. Check the routing before deleting it.
+<span class="t-d">No model calls, nothing charged.</span></code></pre>
+        </div>
+        <p class="fine">The OpenAI Agents SDK support team from the case studies: 32 full-team runs on gpt-4o-mini, converted from the run's records to OpenTelemetry spans. <a href="https://github.com/Vijayesvar/prune#free-first-check-dead-agents">Try it on the example</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cheaper models -->
+  <section class="section section-alt" id="cheaper">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Cheaper models</p>
         <h2 class="h2">Keep the agent, drop the price.</h2>
         <p class="body">Some agents earn their place, just not on your most expensive model. Add a
           <code>downgrade</code> section and Prune also runs each agent on a cheaper model, with the
@@ -286,7 +330,7 @@
         <div class="stat"><span class="stat-n">84<small>%</small></span><span class="stat-l">cheaper coding crew<br><span class="dim">Prune's own example crew · 3 of 4 agents cut · unit tests 0.953 → 0.986</span></span></div>
         <div class="stat"><span class="stat-n">$0.35</span><span class="stat-l">for all seven audits<br><span class="dim">gpt-4o-mini, judge calls included</span></span></div>
       </div>
-      <p class="fine">December 2026, Prune 0.1.0 and 0.1.1 (each run's <a href="https://github.com/Vijayesvar/prune/tree/main/case-studies/results">results.json</a> names its version). Quality changes come with 90% intervals. The headline numbers are scored by unit tests, running the game and exact answers, not by an LLM judge. <a href="/case-studies">Read the case studies</a> · <a href="https://github.com/Vijayesvar/prune/blob/main/docs/benchmarks.md">full tables and run links</a>.</p>
+      <p class="fine">December 2026, Prune 0.1.0 and 0.1.1 (each run's <a href="https://github.com/Vijayesvar/prune/tree/main/case-studies/results">results.json</a> names its version), on 10 to 16 tasks each. Prune 0.4.0 asks for at least 20 tasks per verdict, so on these small task sets it would now mostly say “not enough evidence”; read them as what Prune finds, with the intervals shown. Quality changes come with 90% intervals. The headline numbers are scored by unit tests, running the game and exact answers, not by an LLM judge. <a href="/case-studies">Read the case studies</a> · <a href="https://github.com/Vijayesvar/prune/blob/main/docs/benchmarks.md">full tables and run links</a>.</p>
 
       <div class="callout">
         <div class="callout-copy">
@@ -306,8 +350,47 @@
     </div>
   </section>
 
+  <!-- Accuracy -->
+  <section class="section section-alt" id="accuracy">
+    <div class="wrap split split-acc">
+      <div>
+        <p class="eyebrow">Accuracy · new in 0.4.0</p>
+        <h2 class="h2">We measure how often it's wrong. Every night.</h2>
+        <p class="body">A tool that tells you to delete an agent has to be right. So CI plants agents
+          with a known effect in simulated teams with noisy scores, runs 200 full audits per case,
+          and counts the wrong answers. Every rate is inside its target.</p>
+        <ul class="checks">
+          <li><b>20-task minimum:</b> no agent is called safe to cut on less</li>
+          <li><b>Held-out final check:</b> the cut is confirmed on tasks the search never saw, when you have enough of them</li>
+          <li><b>Many agents, one guarantee:</b> each interval widens with the number of agents tested, so the audit as a whole holds at 90%</li>
+          <li><b>Told up front:</b> <code>--dry-run</code> prints the smallest drop your tasks can rule out</li>
+        </ul>
+      </div>
+      <div class="acc" role="table" aria-label="Measured error rates over 200 simulated audits each">
+        <div class="acc-head" role="row"><span role="columnheader">Planted agent</span><span role="columnheader">Measured</span></div>
+        <div class="acc-row" role="row">
+          <span role="cell" class="acc-l">Does nothing<small>wrongly kept</small></span>
+          <span role="cell" class="acc-v"><b>0.0%</b><span class="acc-track"><i class="acc-bar acc-w0"></i><i class="acc-goal"></i></span><small>target ≤ 10%</small></span>
+        </div>
+        <div class="acc-row" role="row">
+          <span role="cell" class="acc-l">Needed on 10% of tasks<small>wrongly called safe to cut</small></span>
+          <span role="cell" class="acc-v"><b>0.5%</b><span class="acc-track"><i class="acc-bar acc-w2"></i><i class="acc-goal"></i></span><small>target ≤ 10%</small></span>
+        </div>
+        <div class="acc-row" role="row">
+          <span role="cell" class="acc-l">5 useless + 1 needed<small>needed agent in the recommended cut</small></span>
+          <span role="cell" class="acc-v"><b>0.0%</b><span class="acc-track"><i class="acc-bar acc-w0"></i><i class="acc-goal"></i></span><small>target ≤ 10%</small></span>
+        </div>
+        <div class="acc-row" role="row">
+          <span role="cell" class="acc-l">5 useless + 1 needed<small>saving missed: no useless agent cut</small></span>
+          <span role="cell" class="acc-v"><b>10.0%</b><span class="acc-track"><i class="acc-bar acc-w25"></i><i class="acc-goal"></i></span><small>target ≤ 20%</small></span>
+        </div>
+        <p class="acc-cap">200 simulated audits per row · 50 tasks · noisy scores · 2-point margin. The tick marks each target. On 20 tasks a saving is found about half the time, and the needed agent was still never cut. Simulated teams have known answers; your scorer may be noisier. <a href="https://github.com/Vijayesvar/prune/blob/main/docs/accuracy.md">How it's measured</a></p>
+      </div>
+    </div>
+  </section>
+
   <!-- Features -->
-  <section class="section section-alt" id="features">
+  <section class="section" id="features">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Built for production teams</p>
@@ -347,14 +430,14 @@
         <article class="card card-wide">
           <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div>
           <h3>Fails loudly, never quietly</h3>
-          <p>If most baseline runs fail, from a bad key, an empty account or a broken team, Prune stops before testing any agent, names the error and recommends nothing. Agents that never ran are flagged, and inconclusive verdicts say exactly which check is unproven.</p>
+          <p>If most baseline runs fail, from a bad key, an empty account or a broken team, Prune stops before testing any agent, names the error and recommends nothing. Agents that never ran are flagged, inconclusive verdicts say exactly which check is unproven, and when agents look safe alone but fail together, the report names them.</p>
         </article>
       </div>
     </div>
   </section>
 
   <!-- CI -->
-  <section class="section" id="ci">
+  <section class="section section-alt" id="ci">
     <div class="wrap split split-ci">
       <div>
         <p class="eyebrow">On every pull request</p>
@@ -397,7 +480,7 @@
   </section>
 
   <!-- Quickstart -->
-  <section class="section section-alt" id="start">
+  <section class="section" id="start">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Quickstart</p>
@@ -434,8 +517,9 @@ prune dataset build --size 50 --by agent</code><button class="copy" type="button
 prune audit</code><button class="copy" type="button" data-copy="qs4" aria-label="Copy audit commands"><span class="copy-label">Copy</span></button></div>
           <p class="fine">Prune uses your own model API key. An audit runs your agents on your tasks, so you pay your provider directly. Run <code>--dry-run</code> first to see the estimate. <code>budget_usd</code> caps the spend.</p>
           <ul class="fine qs-needs">
-            <li><b>What you need:</b> your team's build function, 10 to 50 example tasks (or traces to import), and a way to score an answer.</li>
-            <li><b>How many runs:</b> tasks × (removable agents + 1) × repeats, plus combinations and validation. Example: 5 agents and 30 tasks plan 240 to 1,440 runs. <code>prune audit --dry-run</code> prints yours with a cost estimate.</li>
+            <li><b>What you need:</b> your team's build function, example tasks (or traces to import), and a way to score an answer.</li>
+            <li><b>How many tasks:</b> at least 20 per verdict. To show an agent costs less than 5 points of quality, about 60; for 2 points, about 150. Fewer tasks still find agents that clearly matter, and Prune says when it can't decide.</li>
+            <li><b>How many runs:</b> tasks × (removable agents + 1) × repeats, plus combinations and the final check. <code>prune audit --dry-run</code> prints yours with a cost estimate and which final check will run.</li>
             <li><b>Supervisor and swarm teams</b> need a small <code>build_without(removed)</code> function. <a href="https://github.com/Vijayesvar/prune/blob/main/docs/adapters/langgraph.md">See the LangGraph guide</a>.</li>
           </ul>
         </li>
@@ -492,8 +576,12 @@ prune audit</code><button class="copy" type="button" data-copy="qs4" aria-label=
           <p>Run <code>prune audit --dry-run</code> for an estimate before anything is spent, and set <code>budget_usd</code> as a hard cap. Tool results are recorded once and replayed, and only noisy tasks get extra repeats.</p>
         </details>
         <details>
+          <summary>How many tasks do I need?</summary>
+          <p>At least 20 for any verdict. To show that removing an agent costs less than 5 points of quality you need about 60 tasks; for 2 points, about 150. With fewer, Prune still keeps agents that clearly matter, and says “not enough evidence” for the rest. <code>prune audit --dry-run</code> prints the smallest drop your tasks can rule out, so you can widen <code>equivalence_margin</code> or add tasks before spending anything.</p>
+        </details>
+        <details>
           <summary>What if my outputs are noisy?</summary>
-          <p>Every variant runs on the same tasks as the full team, and Prune compares them pairwise with bootstrap confidence intervals. When the evidence isn't strong enough, the verdict is "not enough evidence", never a guess.</p>
+          <p>Every variant runs on the same tasks as the full team, and Prune compares them pairwise with bootstrap confidence intervals, adding repeats where tasks are noisy. If over 10% of tasks score differently between identical runs, the report warns you. When the evidence isn't strong enough, the verdict is "not enough evidence", never a guess.</p>
         </details>
         <details>
           <summary>Aren't these toy examples?</summary>
@@ -501,7 +589,7 @@ prune audit</code><button class="copy" type="button" data-copy="qs4" aria-label=
         </details>
         <details>
           <summary>Can I trust the LLM judge?</summary>
-          <p>Not without checking it. Prefer unit tests, exact answers or rules where you can, which is why the headline results here use them. Where you need a judge, run <code>prune calibrate</code> and look at its disagreements before trusting judge-only verdicts. We have not checked the judge used in these case studies against a person; the write-up says so.</p>
+          <p>Not without checking it. Prefer unit tests, exact answers or rules where you can, which is why the headline results here use them. Where you need a judge, run <code>prune calibrate</code> and look at its disagreements before trusting judge-only verdicts; the report warns when the judge is the same model as one of your agents. We have not checked the judge used in these case studies against a person; the write-up says so.</p>
         </details>
         <details>
           <summary>How is this different from Opik or LangSmith?</summary>
@@ -554,6 +642,8 @@ prune audit</code><button class="copy" type="button" data-copy="qs4" aria-label=
     <nav aria-label="Product">
       <h4>Product</h4>
       <a href="#how">How it works</a>
+      <a href="#traces">Dead-agent check</a>
+      <a href="#accuracy">Accuracy</a>
       <a href="#features">Features</a>
       <a href="#ci">GitHub Action</a>
       <a href="https://github.com/Vijayesvar/prune/issues/2">Hosted waitlist</a>
@@ -565,6 +655,7 @@ prune audit</code><button class="copy" type="button" data-copy="qs4" aria-label=
       <a href="/case-studies">Case studies</a>
       <a href="https://github.com/Vijayesvar/prune/blob/main/docs/benchmarks.md">Benchmarks</a>
       <a href="https://github.com/Vijayesvar/prune/blob/main/docs/concepts.md">Concepts</a>
+      <a href="https://github.com/Vijayesvar/prune/blob/main/CHANGELOG.md">Changelog</a>
     </nav>
     <nav aria-label="Open source">
       <h4>Open source</h4>
