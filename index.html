@@ -6,7 +6,7 @@
 <title>Prune — find the agents your team doesn't need</title>
 <meta name="description" content="Prune removes each agent in your multi-agent system in turn, reruns your tasks and measures what changes. On gpt-4o-mini: CrewAI's game builder 74% cheaper with no quality loss, LangGraph's supervisor 12/12 right without its math agent, $0.35 for seven audits. Open source. pip install prune-agents.">
 <meta property="og:title" content="Prune — find out what each agent in your team is worth">
-<meta property="og:description" content="On gpt-4o-mini: CrewAI's game builder 74% cheaper, LangGraph's supervisor 9/12 → 12/12 without its math agent. $0.35 for seven audits. Open source.">
+<meta property="og:description" content="On gpt-4o-mini, 60 tasks each: CrewAI's game builder 75% cheaper, LangGraph's supervisor 0.55 → 0.84 without its math agent. Four audits for about $1. Open source.">
 <meta property="og:site_name" content="Prune">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://prune-agents.vercel.app/">
@@ -16,7 +16,7 @@
 <meta property="og:image:alt" content="Prune audit of the LangGraph supervisor quickstart on gpt-4o-mini: 9 of 12 right with the full team, 12 of 12 without the math agent, 7% more cost.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Prune — find out what each agent in your team is worth">
-<meta name="twitter:description" content="On gpt-4o-mini: CrewAI's game builder 74% cheaper, LangGraph's supervisor 9/12 → 12/12 without its math agent. $0.35 for seven audits. Open source.">
+<meta name="twitter:description" content="On gpt-4o-mini, 60 tasks each: CrewAI's game builder 75% cheaper, LangGraph's supervisor 0.55 → 0.84 without its math agent. Four audits for about $1. Open source.">
 <meta name="twitter:image" content="https://prune-agents.vercel.app/og.png">
 <link rel="canonical" href="https://prune-agents.vercel.app/">
 <meta name="theme-color" content="#07090b">
@@ -136,11 +136,15 @@ reviewer     <span class="t-r">never ran</span>             n/a          n/a
       <div class="section-head">
         <p class="eyebrow">Proof</p>
         <h2 class="h2">Tested on other people's code.</h2>
-        <p class="body center">Prune's case studies run official agent templates (CrewAI's game builder and
-          screenplay writer, LangGraph's supervisor quickstart, and more), unchanged and on real models.
-          They are being rerun under the 0.5 rules with at least 60 tasks each on two models, and every number
-          will link to its run. Until then, the earlier results, with their limits, are on the
-          case-studies page.</p>
+        <p class="body center">Four official agent templates, unchanged, 60 tasks each on gpt-4o-mini.
+          All four audits together cost about $1.02.</p>
+      </div>
+      <div class="ladder" role="table" aria-label="Case-study results">
+        <div class="ladder-row ladder-head" role="row"><span role="columnheader">Template</span><span role="columnheader">Result</span><span role="columnheader">Cost</span><span role="columnheader">Quality</span></div>
+        <div class="ladder-row" role="row"><span role="cell"><a href="https://github.com/Vijayesvar/prune/blob/main/case-studies/results/0.5/langgraph_supervisor/report.md">LangGraph supervisor</a></span><span role="cell" data-l="Result">Remove the math agent: more answers right</span><span role="cell" data-l="Cost">+3.5%</span><span role="cell" data-l="Quality">0.550 → 0.844</span></div>
+        <div class="ladder-row" role="row"><span role="cell"><a href="https://github.com/Vijayesvar/prune/blob/main/case-studies/results/0.5/game_builder/report.md">CrewAI game builder</a></span><span role="cell" data-l="Result">Two of three agents safe to cut</span><span role="cell" data-l="Cost">−74.7%</span><span role="cell" data-l="Quality">0.975 → 0.967</span></div>
+        <div class="ladder-row" role="row"><span role="cell"><a href="https://github.com/Vijayesvar/prune/blob/main/case-studies/results/0.5/screenplay_writer/report.md">CrewAI screenplay writer</a></span><span role="cell" data-l="Result">Scriptwriter safe to cut</span><span role="cell" data-l="Cost">−34.0%</span><span role="cell" data-l="Quality">0.951 → 0.942</span></div>
+        <div class="ladder-row" role="row"><span role="cell"><a href="https://github.com/Vijayesvar/prune/blob/main/case-studies/results/0.5/langgraph_swarm/report.md">LangGraph swarm</a></span><span role="cell" data-l="Result">Bob never ran in 120 runs</span><span role="cell" data-l="Cost">—</span><span role="cell" data-l="Quality">1.000</span></div>
       </div>
       <div class="cta cta-center"><a class="btn btn-ghost" href="/case-studies">See the case studies <span aria-hidden="true">→</span></a></div>
     </div>
@@ -447,7 +451,7 @@ prune audit</code><button class="copy" type="button" data-copy="qs4" aria-label=
         </details>
         <details>
           <summary>Aren't these toy examples?</summary>
-          <p>Partly, and we say so. Three of the seven audits are official templates people copy (CrewAI's game builder and screenplay writer, the langgraph-supervisor quickstart), run unchanged apart from the model. Both upstream repositories are now archived, which we say on the case-study page. They are small, which is why the results list task counts and intervals. The point is the method: the same audit runs on your team with your tasks.</p>
+          <p>Partly, and we say so. The four case studies are official templates people copy: LangGraph's supervisor and swarm quickstarts and CrewAI's game builder and screenplay writer, run unchanged apart from the model, on 60 tasks each. They are small teams on generated tasks, graded automatically. Run Prune on your own team and traces to find out what it says about yours.</p>
         </details>
         <details>
           <summary>Can I trust the LLM judge?</summary>
